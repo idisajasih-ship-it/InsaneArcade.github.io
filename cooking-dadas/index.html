@@ -217,4 +217,53 @@ const oTier=tierDish;tierDish=p=>pakai(oTier(p));
 const oBook=book;book=p=>{oBook(p);const d=tierDish(Math.max(1,Math.floor(p)||1));if(d.txt){const e=[...m.querySelectorAll('.card p')].find(e=>e.textContent.startsWith('1.'));if(e)e.innerHTML=d.txt.map((t,i)=>`${i+1}. ${t}`).join('<br>')}};
 const oStartR=start;start=i=>{pakai(R[i]);oStartR(i)};
 const oStepR=step;step=()=>{oStepR();if(!cur)return;let e=document.getElementById('resep');if(!e){e=document.createElement('p');e.id='resep';e.style.fontWeight='800';m.querySelector('canvas').before(e)}e.textContent=run.r.txt?run.r.txt[run.k]:''};
+
+// ===== HASIL MASAKAN DI PIRING BERSAMA OM AL =====
+function sajian(c,nama,emo,skor){
+ const off=document.createElement('canvas');off.width=360;off.height=340;const f=off.getContext('2d');
+ const E=(a,b,rx,ry,w,r=0)=>{f.beginPath();f.ellipse(a,b,rx,ry,r,0,7);f.fillStyle=w;f.fill();f.lineWidth=2;f.strokeStyle='#4a2416';f.stroke()};
+ const L=(p,w,t=4)=>{f.beginPath();p.forEach(([a,b],i)=>i?f.lineTo(a,b):f.moveTo(a,b));f.strokeStyle=w;f.lineWidth=t;f.lineCap=f.lineJoin='round';f.stroke()};
+ const K=(a,b,s,w)=>{f.fillStyle=w;f.beginPath();f.roundRect(a-s/2,b-s/2,s,s*.8,5);f.fill();f.lineWidth=2;f.strokeStyle='#4a2416';f.stroke()};
+ const acar=(a,b)=>{E(a,b,15,11,'#9ccf5a');E(a,b,8,5,'#e6f5c0');E(a+22,b+4,10,8,'#e4573a')};
+ const telur=(a,b)=>{E(a,b,17,13,'#fffaf0');E(a,b,8,7,'#f7b52c')};
+ const sambal=(a,b)=>{E(a,b,20,12,'#c22d1c');E(a-5,b-2,3,3,'#f08a3c')};
+ const mi=(w)=>{for(let i=0;i<22;i++){const y=232+i%9*5;L([[118+i*3,y],[150+i*4%40,y+14],[190+i*5%45,y-8],[238-i*2,y+6]],w,4)}};
+ const kuah=(w)=>{E(180,256,100,48,'#e8eef0');E(180,252,88,38,w)};
+ const tabur=(a,b,w,n=18,sp=60)=>{for(let i=0;i<n;i++)E(a+Math.cos(i*2.4)*sp*(i/n),b+Math.sin(i*2.4)*sp*.4*(i/n),4,3,w)};
+ const R={
+ 'Rendang':()=>{E(180,255,85,36,'#7a3d14');[[140,245],[175,232],[212,246],[160,265],[198,267]].forEach(([a,b])=>K(a,b,36,'#4f230c'));tabur(180,248,'#c98a3a');L([[130,235],[150,222]],'#4f8a2f',8)},
+ 'Nasi Goreng':()=>{E(172,248,82,40,'#c9771f');tabur(172,244,'#f3b64a',26,75);tabur(175,250,'#c73f2b',8,55);telur(175,230);acar(250,262);E(110,262,24,14,'#ffe9b0');E(128,276,22,12,'#ffdf90')},
+ 'Sate Ayam':()=>{for(let j=0;j<4;j++){const y=228+j*16;L([[95,y+12],[265,y-12]],'#d9b26f',4);for(let i=0;i<4;i++)K(135+i*27,y+5-i*4,22,'#a8561c')}E(180,268,62,14,'#b5762f');tabur(180,266,'#8e3a8a',7,45);acar(255,270)},
+ 'Soto Ayam':()=>{kuah('#e8b52c');tabur(160,250,'#fff3d0',16,45);L([[140,245],[175,255]],'#fff0c8',7);L([[150,262],[190,246]],'#f6e2a8',7);telur(212,248);tabur(180,240,'#4f9d3a',12,70)},
+ 'Bakso':()=>{kuah('#d9b777');mi('#f6df8a');[[145,240],[185,232],[215,252],[170,260]].forEach(([a,b])=>E(a,b,19,18,'#b59a86'));tabur(180,250,'#4f9d3a',12,75);tabur(190,240,'#a85a16',6,55)},
+ 'Gado-Gado':()=>{for(let i=0;i<14;i++)E(130+i*29%105,236+i*13%34,18,9,i%2?'#4f9d3a':'#8fc25a',i);[[145,245],[205,255]].forEach(([a,b])=>K(a,b,28,'#f7d98a'));E(180,250,55,18,'#a56a2a');telur(178,232);E(245,235,28,16,'#fff0d0',.4)},
+ 'Rawon':()=>{kuah('#2a1b14');[[150,245],[185,258],[200,238]].forEach(([a,b])=>K(a,b,30,'#5a3020'));tabur(140,262,'#f4f4e0',9,30);E(232,250,16,12,'#cfe4e8');E(232,250,7,6,'#f08a1c')},
+ 'Ayam Penyet':()=>{E(178,265,80,22,'#c22d1c');E(170,245,55,32,'#d58a22',-.2);L([[215,240],[248,222]],'#d58a22',16);E(252,220,8,8,'#fff3d0');acar(112,268);E(118,240,26,10,'#4f9d3a',.5);tabur(180,268,'#f08a3c',10,65)},
+ 'Mie Goreng':()=>{mi('#d9962c');tabur(180,240,'#4f9d3a',10,65);tabur(175,248,'#a85a16',12,55);telur(190,228);acar(250,268)},
+ 'Pempek':()=>{E(180,262,95,30,'#4a2410');[[140,245],[195,240]].forEach(([a,b])=>E(a,b,34,22,'#e9b45c',-.3));E(215,265,30,15,'#e9b45c');tabur(175,262,'#8fc25a',12,75);tabur(180,250,'#f6df8a',8,40)},
+ 'Martabak Manis':()=>{for(let i=0;i<4;i++){const a=115+i*43;f.fillStyle='#d9912c';f.fillRect(a,232,38,38);f.strokeStyle='#4a2416';f.strokeRect(a,232,38,38);f.fillStyle='#5a2d17';f.fillRect(a,246,38,9);E(a+19,232,20,8,'#f2c063');tabur(a+19,230,i%2?'#5a2d17':'#ffe27a',8,18)}},
+ 'Ikan Bakar':()=>{E(172,248,72,30,'#b5621c');f.beginPath();f.moveTo(235,248);f.lineTo(275,222);f.lineTo(272,272);f.fillStyle='#8a4514';f.fill();for(let i=0;i<4;i++)L([[140+i*24,230],[155+i*24,268]],'#4a2008',5);E(122,242,6,6,'#fff');E(122,242,3,3,'#000');sambal(235,275);acar(108,276)}};
+ if(R[nama])R[nama]();else{f.font='100px system-ui';f.textAlign='center';f.fillText(emo||'🍽️',180,275)}
+ const bagus=skor>=80,jelek=skor<50;
+ if(!bagus){f.globalCompositeOperation='source-atop';f.fillStyle=jelek?'rgba(25,20,15,.6)':'rgba(190,180,160,.3)';f.fillRect(0,0,360,340);f.globalCompositeOperation='source-over'}
+ if(jelek)[[150,240,17],[200,255,22],[175,265,12],[225,238,10]].forEach(([a,b,r])=>E(a,b,r,r*.6,'#14100c'));
+ const x=c.getContext('2d'),O=(a,b,rx,ry,w)=>{x.beginPath();x.ellipse(a,b,rx,ry,0,0,7);x.fillStyle=w;x.fill();x.lineWidth=4;x.strokeStyle='#4a2416';x.stroke()};
+ x.fillStyle=bagus?'#ffe59a':jelek?'#b9b4ad':'#ffe9c9';x.fillRect(0,0,360,340);
+ O(180,190,85,75,'#5d9a6b');O(180,205,48,70,'#fff8e8');
+ const k=Math.max(0,CHEF.findIndex(h=>h[0]==='Om Al'));
+ x.save();x.beginPath();x.arc(180,85,60,0,7);x.clip();x.drawImage(face[k],120,25,120,120);x.restore();x.beginPath();x.arc(180,85,60,0,7);x.stroke();
+ O(180,35,48,22,'#fff');
+ O(180,262,150,62,'#fff');O(180,258,118,46,'#eef3f6');
+ x.drawImage(off,-45,-64,450,425);
+ O(40,262,18,18,'#e8b48a');O(320,262,18,18,'#e8b48a');
+ x.textAlign='center';x.font='34px system-ui';
+ (bagus?[['✨',65,200],['✨',300,195],['♨️',145,205],['♨️',215,200],['😋',275,75]]:jelek?[['💨',130,205],['💨',230,195],['🪰',85,215],['🪰',290,225],['😖',275,75]]:[['🙂',275,75]]).forEach(([t,a,b])=>x.fillText(t,a,b));
+}
+const oResultH=result;result=()=>{
+ const r=run.r,s=Math.round(run.sc.reduce((a,b)=>a+b)/run.sc.length),hidup=run.lives>0;
+ oResultH();if(!hidup)return;
+ const d=document.createElement('div');d.className='card';
+ d.innerHTML=`<canvas width="360" height="340" style="width:100%;border-radius:14px" aria-label="Om Al menyajikan ${r.n}"></canvas><h2>${s>=80?'Lezat, menggugah selera!':s>=50?'Lumayan, tapi belum mantap':'Kurang enak dan gak enak dipandang'}</h2><p>Om Al: “${s>=80?`Wah, ${r.n} ini harum sekali!`:s>=50?`${r.n}-nya bisa dimakan, coba lagi biar lebih sedap.`:`Aduh, ${r.n}-nya gosong dan berantakan.`}”</p>`;
+ m.prepend(d);sajian(d.querySelector('canvas'),r.n,r.e,s);
+};
 </script></body></html>
