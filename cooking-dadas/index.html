@@ -185,4 +185,36 @@ function selesai(s){if(mode=='j'){const d=s<50?0:Math.round(od.harga*s/100/500)*
 const oRes7=result;result=()=>{if(run.i!=7||run.lives<=0)return oRes7();selesai(Math.round(run.sc.reduce((a,b)=>a+b)/run.sc.length))};
 const oMenu7=menu;menu=()=>{oMenu7();m.querySelector('button.main').insertAdjacentHTML('afterend',`<div class="grid" style="grid-template-columns:1fr 1fr 1fr;gap:8px">${[['🛒','Jualan','jualan()'],['🏠','Keluarga','keluarga(1)'],['🏆','Lomba','lomba()']].map(([e,n,a])=>`<button style="padding:6px 0" onclick="${a}"><b style="font-size:36px">${e}</b>${n}</button>`).join('')}</div>`)};
 menu();
+
+// ===== RESEP ASLI (menu Indonesia) =====
+// P potong, T telur, A aduk, G goreng, B bumbu, K bakar, R rebus, H hias
+const KODE={P:'potong',T:'telur',A:'aduk',G:'goreng',B:'bumbu',K:'kipas',R:'rebus',H:'hias'};
+const RESEP={
+'Rendang':'P Potong daging sapi searah melawan serat|A Tumis bumbu halus, serai, dan daun jeruk|A Masukkan daging lalu tuang santan|R Masak api kecil berjam-jam sampai santan menyusut|A Aduk terus sampai cokelat tua dan kering|H Sajikan rendang',
+'Nasi Goreng':'P Iris bawang merah, bawang putih, dan cabai|A Tumis bumbu sampai harum|T Pecahkan telur, buat orak-arik|A Masukkan nasi putih dingin, aduk rata|B Beri kecap manis dan garam|H Sajikan dengan acar, timun, dan kerupuk',
+'Sate Ayam':'P Potong ayam dadu lalu tusuk|B Lumuri kecap manis dan bumbu|K Bakar di atas arang sambil dikipas|A Aduk bumbu kacang dengan kecap|H Siram bumbu kacang, beri bawang merah',
+'Soto Ayam':'R Rebus ayam sampai empuk untuk kaldu|A Tumis bumbu kunyit, serai, dan daun jeruk|R Masukkan bumbu ke kaldu, didihkan|G Goreng ayam sebentar|P Suwir ayam, iris kol dan seledri|H Susun soun, ayam, dan telur rebus, siram kuah',
+'Bakso':'P Potong daging sapi lalu giling halus|A Uleni daging dengan tapioka, bawang putih, garam|R Bentuk bulat, rebus sampai mengapung|R Didihkan kaldu tulang sapi|H Sajikan dengan mi, seledri, dan bawang goreng',
+'Gado-Gado':'R Rebus kangkung, tauge, dan kacang panjang|G Goreng tahu dan tempe|P Potong lontong, tahu, tempe, dan telur rebus|A Ulek kacang, cabai, gula merah, air asam|H Siram saus kacang, beri kerupuk',
+'Rawon':'P Potong daging sapi|R Rebus daging sampai empuk|A Tumis bumbu halus dengan kluwek|R Masukkan bumbu ke rebusan daging|H Sajikan dengan tauge pendek, telur asin, dan sambal',
+'Ayam Penyet':'R Ungkep ayam dengan bumbu kuning|G Goreng ayam sampai keemasan|P Siapkan cabai, bawang, dan tomat|A Ulek sambal terasi|H Penyet ayam di atas sambal, beri lalapan',
+'Mie Goreng':'R Rebus mi setengah matang, tiriskan|P Iris bawang, sawi, dan kol|A Tumis bawang sampai harum|T Masukkan telur, orak-arik|A Masukkan sayur dan mi|B Beri kecap manis dan saus tiram|H Tabur bawang goreng',
+'Pempek':'P Haluskan daging ikan tenggiri|A Campur ikan, air es, garam, dan sagu|T Bungkus telur di dalam adonan kapal selam|R Rebus sampai mengapung|G Goreng sampai kulitnya garing|R Masak cuko: gula aren, asam, bawang, cabai|H Potong, siram cuko, beri timun',
+'Martabak Manis':'T Kocok telur dengan terigu, gula, dan air|A Aduk adonan sampai halus, diamkan|A Tambahkan soda kue|R Panggang di loyang tebal sampai berpori|B Oles mentega, tuang susu kental|H Tabur cokelat, keju, kacang, lalu lipat',
+'Ikan Bakar':'P Bersihkan dan kerat badan ikan|B Lumuri jeruk nipis dan garam|A Tumis bumbu oles dengan kecap manis|K Bakar ikan sambil diolesi bumbu|H Sajikan dengan sambal kecap dan lalapan'
+};
+function pakai(d){
+ const k=Object.keys(RESEP).find(k=>d.n===k||(d.n.startsWith(k+' ')&&!d.n.includes('Yangzhou')));
+ if(!k)return d;
+ const l=RESEP[k].split('|');
+ d.n=k;d.s=l.map(v=>KODE[v[0]]);d.txt=l.map(v=>v.slice(2));
+ return d;
+}
+STEP.rebus='Rebus atau panggang';
+G.rebus={tip:'Ketuk saat matang (hijau)!',time:14,draw(d){cur.v+=d*.2;B(85,180,190,140,'#8b98a3',24);E(180,185,95,30,run.r.c);for(let i=0;i<7;i++)E(115+i*22,170-(cur.t*35+i*13)%45,5,5,'#ffffffaa');bar(cur.v,.65,.86);if(cur.v>1.1)done(30)},down(){done(cur.v>=.65&&cur.v<=.86?100:cur.v<.65?cur.v*80:45)},out:()=>40};
+const oHint=hint;hint=()=>cur.id==='rebus'?(cur.v>=.65&&cur.v<=.86?'ANGKAT sekarang!':'Tunggu dulu...'):oHint();
+const oTier=tierDish;tierDish=p=>pakai(oTier(p));
+const oBook=book;book=p=>{oBook(p);const d=tierDish(Math.max(1,Math.floor(p)||1));if(d.txt){const e=[...m.querySelectorAll('.card p')].find(e=>e.textContent.startsWith('1.'));if(e)e.innerHTML=d.txt.map((t,i)=>`${i+1}. ${t}`).join('<br>')}};
+const oStartR=start;start=i=>{pakai(R[i]);oStartR(i)};
+const oStepR=step;step=()=>{oStepR();if(!cur)return;let e=document.getElementById('resep');if(!e){e=document.createElement('p');e.id='resep';e.style.fontWeight='800';m.querySelector('canvas').before(e)}e.textContent=run.r.txt?run.r.txt[run.k]:''};
 </script></body></html>
