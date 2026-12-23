@@ -43,6 +43,7 @@ h2{font:.8rem/1.5 'Press Start 2P',monospace;text-align:center;padding:18px 10px
 .balok{background:radial-gradient(circle at 75% 28%,#fff6c9 0 18px,transparent 19px),conic-gradient(from 135deg at 50% 0,#1f7a63 90deg,transparent 0) 0 100%/130px 90px repeat-x,linear-gradient(#3b2a8c,#ff8fb8)}
 .catur{background:conic-gradient(#38e8ff 25%,#1d3b72 0 50%,#38e8ff 0 75%,#1d3b72 0) 0 0/76px 76px}
 .masak{background:radial-gradient(circle,#ffd23f 0 20px,#fff8e8 21px 46px,#2b2b3a 47px 62px,transparent 63px),linear-gradient(#ff7a45,#a8244f)}
+.dadu{background:radial-gradient(circle at calc(50% - 20px) 65px,#231650 0 7px,#0000 8px),radial-gradient(circle at 50% 85px,#231650 0 7px,#0000 8px),radial-gradient(circle at calc(50% + 20px) 105px,#231650 0 7px,#0000 8px),linear-gradient(#fff,#fff) 50% 50%/84px 84px no-repeat,conic-gradient(#e11d48 25%,#1478ff 0 50%,#facc15 0 75%,#15803d 0)}
 .body{padding:0 18px 20px;display:flex;flex-direction:column;gap:10px;flex:1;text-align:center}
 .genre{color:var(--gold);font-weight:600}
 .body p{color:var(--mute);flex:1}
@@ -83,11 +84,12 @@ footer{border-top:2px solid var(--line);text-align:center;padding:24px;color:var
 </main>
 <footer>InsaneArcade, dibuat oleh TwoBradarDev</footer>
 <script>
-// DAFTAR GAME: tambah satu baris per game. Pilihan art: "balap", "balok", "catur", "masak"
+// DAFTAR GAME: tambah satu baris per game. Pilihan art: "balap", "balok", "catur", "masak", "dadu"
 const games=[
  {nama:"DreamFantasyland",genre:"Petualangan",art:"balok",url:"dreamfantasyland/index.html",info:"Petualangan fantasi 3D di dunia terbuka."},
  {nama:"VARCHESS",genre:"Strategi",art:"catur",url:"varchess/index.html",info:"Game catur online."},
- {nama:"Cooking Dadas",genre:"Masak",art:"masak",url:"cooking-dadas/index.html",info:"Masak tiga hidangan bersama Uncle Insan dan Om Al."}
+ {nama:"Cooking Dadas",genre:"Masak",art:"masak",url:"cooking-dadas/index.html",info:"Masak tiga hidangan bersama Uncle Insan dan Om Al."},
+ {nama:"Ular Tangga & Ludo",genre:"Papan",art:"dadu",url:"ular-tangga-ludo/index.html",info:"Ular tangga lawan bot atau berdua, dan ludo untuk 2–4 pemain."}
 ];
 const $=id=>document.getElementById(id);
 let aktif="Semua";
