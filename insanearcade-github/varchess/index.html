@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>VARCHESS: Catur Online</title>
+<meta name="claude:search" content="VARCHESS adalah website game catur dengan 300 bot, event bot Natal 2026, pelatih virtual, teka-teki skakmat dan taktik, tutorial gambit dan skakmat, penilaian langkah Brilian sampai Blunder, jam catur, efek, dan suara. Mirip chess.com.">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#ecebe8;--pn:#fff;--fg:#262421;--mut:#6d6a64;--bd:#d6d3cc;--ac:#5f8f2f;--hi:#e4e2dc}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#302e2b;--pn:#262421;--fg:#f1f0ee;--mut:#a09c94;--bd:#3d3a36;--ac:#81b64c;--hi:#3a3733}}
+:root[data-theme="dark"]{--bg:#302e2b;--pn:#262421;--fg:#f1f0ee;--mut:#a09c94;--bd:#3d3a36;--ac:#81b64c;--hi:#3a3733}
+body{margin:0;background:var(--bg);color:var(--fg);font:600 14px/1.4 "Segoe UI",system-ui,sans-serif;padding:12px 10px 28px}
+[hidden]{display:none!important}
+.app{display:flex;flex-wrap:wrap;gap:16px;justify-content:center;align-items:flex-start}
+.bc{--b:min(94vw,560px);width:var(--b)}
+.pl{display:flex;align-items:center;gap:10px;height:50px}
+.av{width:38px;height:38px;border-radius:4px;background:var(--hi);display:flex;align-items:center;justify-content:center;font-size:27px;line-height:1}
+.pn{flex:1;min-width:0}
+.cp{height:18px;font-size:16px;line-height:18px;white-space:nowrap;overflow:hidden;display:flex;align-items:center}
+
+.cp em{font:700 12px system-ui;color:var(--mut);margin-left:10px}
+.ck{font:700 22px/1 ui-monospace,Consolas,monospace;padding:7px 12px;border-radius:5px;background:var(--hi);color:var(--mut);min-width:80px;text-align:right}
+.ck.on{background:var(--fg);color:var(--bg)}.ck.lo{color:#e04040}.ck.on.lo{background:#d33;color:#fff}
+.bw{overflow:hidden;position:relative;width:var(--b);height:var(--b)}
+#bd{display:grid;grid-template-columns:repeat(8,1fr);width:100%;height:100%;border-radius:4px;overflow:hidden;box-shadow:0 3px 16px rgba(0,0,0,.3);user-select:none;-webkit-user-select:none;touch-action:none}
+.q{position:relative;display:flex;align-items:center;justify-content:center;font-size:calc(var(--b)/8*.8);line-height:1;cursor:pointer;background:var(--sl,#ebecd0);font-family:"Segoe UI Symbol","Noto Sans Symbols 2","Apple Symbols",serif}
+.q.d{background:var(--sd,#779556)}
+.q.l,.q.s{background:#f5f682}.q.d.l,.q.d.s{background:#bbcb2b}
+.q.k{background-image:radial-gradient(circle,#ff1f1f 0,rgba(255,31,31,.6) 42%,transparent 78%)}
+.q.t::after{content:"";position:absolute;width:32%;height:32%;border-radius:50%;background:rgba(0,0,0,.16)}
+.q.c::after{content:"";position:absolute;inset:0;background:radial-gradient(circle,transparent 58%,rgba(0,0,0,.16) 60%)}
+.g{position:relative;z-index:1}
+.g.w{color:#fff;text-shadow:-1px -1px 0 #222,1px -1px 0 #222,-1px 1px 0 #222,1px 1px 0 #222,0 2px 3px rgba(0,0,0,.4)}
+.g.b{color:#1b1a19;text-shadow:0 0 1px rgba(255,255,255,.5)}
+.rk,.fl{position:absolute;z-index:2;font:700 clamp(9px,2.5vw,12px)/1 system-ui,sans-serif;font-style:normal;color:var(--sd,#779556);pointer-events:none}
+.q.d .rk,.q.d .fl{color:var(--sl,#ebecd0)}
+.rk{top:3px;left:3px}.fl{bottom:2px;right:3px}
+#ov{position:absolute;inset:0;z-index:5;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.55);border-radius:4px}
+.bx{background:var(--pn);border-radius:10px;padding:18px;text-align:center;display:flex;flex-direction:column;gap:10px;max-width:84%}
+.bx h2{margin:0;font-size:1.15rem}
+.bx.pm{flex-direction:row;padding:10px}
+.pm button{font-size:44px;line-height:1;padding:4px 10px;background:var(--hi)}
+.sd{width:min(94vw,300px);background:var(--pn);border-radius:8px;padding:12px;display:flex;flex-direction:column;gap:10px}
+#st{min-height:20px}
+.ml{height:min(34vh,250px);overflow:auto;background:var(--bg);border-radius:6px;padding:4px}
+.r{display:grid;grid-template-columns:32px 1fr 1fr;align-items:center}
+.r i{color:var(--mut);font-style:normal;padding-left:6px}
+.r button{background:none;border:0;text-align:left;padding:4px 8px;font:inherit;color:var(--fg);border-radius:4px}
+.r button.on{background:var(--ac);color:#fff}
+.nv,.cfg{display:grid;gap:6px}.nv{grid-template-columns:repeat(4,1fr)}.cfg{grid-template-columns:1fr 1fr}
+button,select{font:inherit;color:var(--fg);background:var(--hi);border:0;border-radius:6px;padding:8px 10px;cursor:pointer}
+button:focus-visible,select:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+button.pr{background:var(--ac);color:#fff;padding:11px;font-size:1rem}
+.sm{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.pc,.mc{background-position:center;background-size:contain;background-repeat:no-repeat}
+.pc{width:100%;height:100%;position:relative;z-index:1;filter:drop-shadow(0 1px 1px rgba(0,0,0,.3));pointer-events:none}
+.mc{display:inline-block;width:20px;height:20px;margin-right:-9px}.av .mc{width:32px;height:32px;margin:0}.pm .mc{width:min(14vw,60px);height:min(14vw,60px);margin:0}
+.wP{background-image:url(data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHN0eWxlPSJjb2xvci1zY2hlbWU6bGlnaHQgb25seSIgd2lkdGg9IjQ1IiBoZWlnaHQ9IjQ1IiB2aWV3Qm94PSIwIDAgNDUgNDUiPjxwYXRoIGZpbGw9IiNmZmYiIHN0cm9rZT0iIzAwMCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2Utd2lkdGg9IjEuNSIgZD0iTTIyLjUgOWMtMi4yMSAwLTQgMS43OS00IDQgMCAuODkuMjkgMS43MS43OCAyLjM4QzE3LjMzIDE2LjUgMTYgMTguNTkgMTYgMjFjMCAyLjAzLjk0IDMuODQgMi40MSA1LjAzLTMgMS4wNi03LjQxIDUuNTUtNy40MSAxMy40N2gyM2MwLTcuOTItNC40MS0xMi40MS03LjQxLTEzLjQ3IDEuNDctMS4xOSAyLjQxLTMgMi40MS01LjAzIDAtMi40MS0xLjMzLTQuNS0zLjI4LTUuNjIuNDktLjY3Ljc4LTEuNDkuNzgtMi4zOCAwLTIuMjEtMS43OS00LTQtNHoiLz48L3N2Zz4=)}
+.wN{background-image:url(data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHN0eWxlPSJjb2xvci1zY2hlbWU6bGlnaHQgb25seSIgd2lkdGg9IjQ1IiBoZWlnaHQ9IjQ1IiB2aWV3Qm94PSIwIDAgNDUgNDUiPjxnIGZpbGw9Im5vbmUiIGZpbGwtcnVsZT0iZXZlbm9kZCIgc3Ryb2tlPSIjMDAwIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZS13aWR0aD0iMS41Ij48cGF0aCBmaWxsPSIjZmZmIiBkPSJNMjIgMTBjMTAuNSAxIDE2LjUgOCAxNiAyOUgxNWMwLTkgMTAtNi41IDgtMjEiLz48cGF0aCBmaWxsPSIjZmZmIiBkPSJNMjQgMThjLjM4IDIuOTEtNS41NSA3LjM3LTggOS0zIDItMi44MiA0LjM0LTUgNC0xLjA0Mi0uOTQgMS40MS0zLjA0IDAtMy0xIDAgLjE5IDEuMjMtMSAyLTEgMC00LjAwMyAxLTQtNCAwLTIgNi0xMiA2LTEyczEuODktMS45IDItMy41Yy0uNzMtLjk5NC0uNS0yLS41LTMgMS0xIDMgMi41IDMgMi41aDJzLjc4LTEuOTkyIDIuNS0zYzEgMCAxIDMgMSAzIi8+PHBhdGggZmlsbD0iIzAwMCIgZD0iTTkuNSAyNS41YS41LjUgMCAxIDEtMSAwIC41LjUgMCAxIDEgMSAwbTUuNDMzLTkuNzVhLjUgMS41IDMwIDEgMS0uODY2LS41LjUgMS41IDMwIDEgMSAuODY2LjUiLz48L2c+PC9zdmc+)}
+.wB{background-image:url(data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHN0eWxlPSJjb2xvci1zY2hlbWU6bGlnaHQgb25seSIgd2lkdGg9IjQ1IiBoZWlnaHQ9IjQ1IiB2aWV3Qm94PSIwIDAgNDUgNDUiPjxnIGZpbGw9Im5vbmUiIGZpbGwtcnVsZT0iZXZlbm9kZCIgc3Ryb2tlPSIjMDAwIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZS13aWR0aD0iMS41Ij48ZyBmaWxsPSIjZmZmIiBzdHJva2UtbGluZWNhcD0iYnV0dCI+PHBhdGggZD0iTTkgMzZjMy4zOS0uOTcgMTAuMTEuNDMgMTMuNS0yIDMuMzkgMi40MyAxMC4xMSAxLjAzIDEzLjUgMiAwIDAgMS42NS41NCAzIDItLjY4Ljk3LTEuNjUuOTktMyAuNS0zLjM5LS45Ny0xMC4xMS40Ni0xMy41LTEtMy4zOSAxLjQ2LTEwLjExLjAzLTEzLjUgMS0xLjM1LjQ5LTIuMzIuNDctMy0uNSAxLjM1LTEuOTQgMy0yIDMtMnoiLz48cGF0aCBkPSJNMTUgMzJjMi41IDIuNSAxMi41IDIuNSAxNSAwIC41LTEuNSAwLTIgMC0yIDAtMi41LTIuNS00LTIuNS00IDUuNS0xLjUgNi0xMS41LTUtMTUuNS0xMSA0LTEwLjUgMTQtNSAxNS41IDAgMC0yLjUgMS41LTIuNSA0IDAgMC0uNS41IDAgMnoiLz48cGF0aCBkPSJNMjUgOGEyLjUgMi41IDAgMSAxLTUgMCAyLjUgMi41IDAgMSAxIDUgMHoiLz48L2c+PHBhdGggc3Ryb2tlLWxpbmVqb2luPSJtaXRlciIgZD0iTTE3LjUgMjZoMTBNMTUgMzBoMTVtLTcuNS0xNC41djVNMjAgMThoNSIvPjwvZz48L3N2Zz4=)}
+.wR{background-image:url(data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHN0eWxlPSJjb2xvci1zY2hlbWU6bGlnaHQgb25seSIgd2lkdGg9IjQ1IiBoZWlnaHQ9IjQ1IiB2aWV3Qm94PSIwIDAgNDUgNDUiPjxnIGZpbGw9IiNmZmYiIGZpbGwtcnVsZT0iZXZlbm9kZCIgc3Ryb2tlPSIjMDAwIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZS13aWR0aD0iMS41Ij48cGF0aCBzdHJva2UtbGluZWNhcD0iYnV0dCIgZD0iTTkgMzloMjd2LTNIOXptMy0zdi00aDIxdjR6bS0xLTIyVjloNHYyaDVWOWg1djJoNVY5aDR2NSIvPjxwYXRoIGQ9Im0zNCAxNC0zIDNIMTRsLTMtMyIvPjxwYXRoIHN0cm9rZS1saW5lY2FwPSJidXR0IiBzdHJva2UtbGluZWpvaW49Im1pdGVyIiBkPSJNMzEgMTd2MTIuNUgxNFYxNyIvPjxwYXRoIGQ9Im0zMSAyOS41IDEuNSAyLjVoLTIwbDEuNS0yLjUiLz48cGF0aCBmaWxsPSJub25lIiBzdHJva2UtbGluZWpvaW49Im1pdGVyIiBkPSJNMTEgMTRoMjMiLz48L2c+PC9zdmc+)}
+.wQ{background-image:url(data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHN0eWxlPSJjb2xvci1zY2hlbWU6bGlnaHQgb25seSIgd2lkdGg9IjQ1IiBoZWlnaHQ9IjQ1IiB2aWV3Qm94PSIwIDAgNDUgNDUiPjxnIGZpbGw9IiNmZmYiIGZpbGwtcnVsZT0iZXZlbm9kZCIgc3Ryb2tlPSIjMDAwIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZS13aWR0aD0iMS41Ij48cGF0aCBkPSJNOCAxMmEyIDIgMCAxIDEtNCAwIDIgMiAwIDEgMSA0IDBtMTYuNS00LjVhMiAyIDAgMSAxLTQgMCAyIDIgMCAxIDEgNCAwTTQxIDEyYTIgMiAwIDEgMS00IDAgMiAyIDAgMSAxIDQgME0xNiA4LjVhMiAyIDAgMSAxLTQgMCAyIDIgMCAxIDEgNCAwTTMzIDlhMiAyIDAgMSAxLTQgMCAyIDIgMCAxIDEgNCAwIi8+PHBhdGggc3Ryb2tlLWxpbmVjYXA9ImJ1dHQiIGQ9Ik05IDI2YzguNS0xLjUgMjEtMS41IDI3IDBsMi0xMi03IDExVjExbC01LjUgMTMuNS0zLTE1LTMgMTUtNS41LTE0VjI1TDcgMTR6Ii8+PHBhdGggc3Ryb2tlLWxpbmVjYXA9ImJ1dHQiIGQ9Ik05IDI2YzAgMiAxLjUgMiAyLjUgNCAxIDEuNSAxIDEgLjUgMy41LTEuNSAxLTEuNSAyLjUtMS41IDIuNS0xLjUgMS41LjUgMi41LjUgMi41IDYuNSAxIDE2LjUgMSAyMyAwIDAgMCAxLjUtMSAwLTIuNSAwIDAgLjUtMS41LTEtMi41LS41LTIuNS0uNS0yIC41LTMuNSAxLTIgMi41LTIgMi41LTQtOC41LTEuNS0xOC41LTEuNS0yNyAweiIvPjxwYXRoIGZpbGw9Im5vbmUiIGQ9Ik0xMS41IDMwYzMuNS0xIDE4LjUtMSAyMiAwTTEyIDMzLjVjNi0xIDE1LTEgMjEgMCIvPjwvZz48L3N2Zz4=)}
+.wK{background-image:url(data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHN0eWxlPSJjb2xvci1zY2hlbWU6bGlnaHQgb25seSIgdmlld0JveD0iMCAwIDQ1IDQ1Ij48ZyBmaWxsPSJub25lIiBmaWxsLXJ1bGU9ImV2ZW5vZGQiIHN0cm9rZT0iIzAwMCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBzdHJva2Utd2lkdGg9IjEuNSI+PHBhdGggc3Ryb2tlLWxpbmVqb2luPSJtaXRlciIgZD0iTTIyLjUgMTEuNjNWNk0yMCA4aDUiLz48cGF0aCBmaWxsPSIjZmZmIiBzdHJva2UtbGluZWNhcD0iYnV0dCIgc3Ryb2tlLWxpbmVqb2luPSJtaXRlciIgZD0iTTIyLjUgMjVzNC41LTcuNSAzLTEwLjVjMCAwLTEtMi41LTMtMi41cy0zIDIuNS0zIDIuNWMtMS41IDMgMyAxMC41IDMgMTAuNSIvPjxwYXRoIGZpbGw9IiNmZmYiIGQ9Ik0xMS41IDM3YzUuNSAzLjUgMTUuNSAzLjUgMjEgMHYtN3M5LTQuNSA2LTEwLjVjLTQtNi41LTEzLjUtMy41LTE2IDRWMjd2LTMuNWMtMy41LTcuNS0xMy0xMC41LTE2LTQtMyA2IDUgMTAgNSAxMHoiLz48cGF0aCBkPSJNMTEuNSAzMGM1LjUtMyAxNS41LTMgMjEgMG0tMjEgMy41YzUuNS0zIDE1LjUtMyAyMSAwbS0yMSAzLjVjNS41LTMgMTUuNS0zIDIxIDAiLz48L2c+PC9zdmc+)}
+.bP{background-image:url(data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHN0eWxlPSJjb2xvci1zY2hlbWU6bGlnaHQgb25seSIgd2lkdGg9IjQ1IiBoZWlnaHQ9IjQ1IiB2aWV3Qm94PSIwIDAgNDUgNDUiPjxwYXRoIHN0cm9rZT0iIzAwMCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2Utd2lkdGg9IjEuNSIgZD0iTTIyLjUgOWE0IDQgMCAwIDAtMy4yMiA2LjM4IDYuNDggNi40OCAwIDAgMC0uODcgMTAuNjVjLTMgMS4wNi03LjQxIDUuNTUtNy40MSAxMy40N2gyM2MwLTcuOTItNC40MS0xMi40MS03LjQxLTEzLjQ3YTYuNDYgNi40NiAwIDAgMC0uODctMTAuNjVBNC4wMSA0LjAxIDAgMCAwIDIyLjUgOXoiLz48L3N2Zz4=)}
+.bN{background-image:url(data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHN0eWxlPSJjb2xvci1zY2hlbWU6bGlnaHQgb25seSIgd2lkdGg9IjQ1IiBoZWlnaHQ9IjQ1IiB2aWV3Qm94PSIwIDAgNDUgNDUiPjxnIGZpbGw9Im5vbmUiIGZpbGwtcnVsZT0iZXZlbm9kZCIgc3Ryb2tlPSIjMDAwIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZS13aWR0aD0iMS41Ij48cGF0aCBmaWxsPSIjMDAwIiBkPSJNMjIgMTBjMTAuNSAxIDE2LjUgOCAxNiAyOUgxNWMwLTkgMTAtNi41IDgtMjEiLz48cGF0aCBmaWxsPSIjMDAwIiBkPSJNMjQgMThjLjM4IDIuOTEtNS41NSA3LjM3LTggOS0zIDItMi44MiA0LjM0LTUgNC0xLjA0LS45NCAxLjQxLTMuMDQgMC0zLTEgMCAuMTkgMS4yMy0xIDItMSAwLTQgMS00LTQgMC0yIDYtMTIgNi0xMnMxLjg5LTEuOSAyLTMuNWMtLjczLTEtLjUtMi0uNS0zIDEtMSAzIDIuNSAzIDIuNWgycy43OC0yIDIuNS0zYzEgMCAxIDMgMSAzIi8+PHBhdGggZmlsbD0iI2VjZWNlYyIgc3Ryb2tlPSIjZWNlY2VjIiBkPSJNOS41IDI1LjVhLjUuNSAwIDEgMS0xIDAgLjUuNSAwIDEgMSAxIDBtNS40My05Ljc1YS41IDEuNSAzMCAxIDEtLjg2LS41LjUgMS41IDMwIDEgMSAuODYuNSIvPjxwYXRoIGZpbGw9IiNlY2VjZWMiIHN0cm9rZT0ibm9uZSIgZD0ibTI0LjU1IDEwLjQtLjQ1IDEuNDUuNS4xNWMzLjE1IDEgNS42NSAyLjQ5IDcuOSA2Ljc1UzM1Ljc1IDI5LjA2IDM1LjI1IDM5bC0uMDUuNWgyLjI1bC4wNS0uNWMuNS0xMC4wNi0uODgtMTYuODUtMy4yNS0yMS4zNHMtNS43OS02LjY0LTkuMTktNy4xNnoiLz48L2c+PC9zdmc+)}
+.bB{background-image:url(data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHN0eWxlPSJjb2xvci1zY2hlbWU6bGlnaHQgb25seSIgd2lkdGg9IjQ1IiBoZWlnaHQ9IjQ1IiB2aWV3Qm94PSIwIDAgNDUgNDUiPjxnIGZpbGw9Im5vbmUiIGZpbGwtcnVsZT0iZXZlbm9kZCIgc3Ryb2tlPSIjMDAwIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZS13aWR0aD0iMS41Ij48ZyBmaWxsPSIjMDAwIiBzdHJva2UtbGluZWNhcD0iYnV0dCI+PHBhdGggZD0iTTkgMzZjMy40LTEgMTAuMS40IDEzLjUtMiAzLjQgMi40IDEwLjEgMSAxMy41IDIgMCAwIDEuNi41IDMgMi0uNyAxLTEuNiAxLTMgLjUtMy40LTEtMTAuMS41LTEzLjUtMS0zLjQgMS41LTEwLjEgMC0xMy41IDEtMS40LjUtMi4zLjUtMy0uNSAxLjQtMiAzLTIgMy0yeiIvPjxwYXRoIGQ9Ik0xNSAzMmMyLjUgMi41IDEyLjUgMi41IDE1IDAgLjUtMS41IDAtMiAwLTIgMC0yLjUtMi41LTQtMi41LTQgNS41LTEuNSA2LTExLjUtNS0xNS41LTExIDQtMTAuNSAxNC01IDE1LjUgMCAwLTIuNSAxLjUtMi41IDQgMCAwLS41LjUgMCAyeiIvPjxwYXRoIGQ9Ik0yNSA4YTIuNSAyLjUgMCAxIDEtNSAwIDIuNSAyLjUgMCAxIDEgNSAweiIvPjwvZz48cGF0aCBzdHJva2U9IiNlY2VjZWMiIHN0cm9rZS1saW5lam9pbj0ibWl0ZXIiIGQ9Ik0xNy41IDI2aDEwTTE1IDMwaDE1bS03LjUtMTQuNXY1TTIwIDE4aDUiLz48L2c+PC9zdmc+)}
+.bR{background-image:url(data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHN0eWxlPSJjb2xvci1zY2hlbWU6bGlnaHQgb25seSIgd2lkdGg9IjQ1IiBoZWlnaHQ9IjQ1IiB2aWV3Qm94PSIwIDAgNDUgNDUiPjxnIGZpbGwtcnVsZT0iZXZlbm9kZCIgc3Ryb2tlPSIjMDAwIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZS13aWR0aD0iMS41Ij48cGF0aCBzdHJva2UtbGluZWNhcD0iYnV0dCIgZD0iTTkgMzloMjd2LTNIOXptMy41LTcgMS41LTIuNWgxN2wxLjUgMi41em0tLjUgNHYtNGgyMXY0eiIvPjxwYXRoIHN0cm9rZS1saW5lY2FwPSJidXR0IiBzdHJva2UtbGluZWpvaW49Im1pdGVyIiBkPSJNMTQgMjkuNXYtMTNoMTd2MTN6Ii8+PHBhdGggc3Ryb2tlLWxpbmVjYXA9ImJ1dHQiIGQ9Ik0xNCAxNi41IDExIDE0aDIzbC0zIDIuNXpNMTEgMTRWOWg0djJoNVY5aDV2Mmg1VjloNHY1eiIvPjxwYXRoIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2VjZWNlYyIgc3Ryb2tlLWxpbmVqb2luPSJtaXRlciIgc3Ryb2tlLXdpZHRoPSIxIiBkPSJNMTIgMzUuNWgyMW0tMjAtNGgxOW0tMTgtMmgxN20tMTctMTNoMTdNMTEgMTRoMjMiLz48L2c+PC9zdmc+)}
+.bQ{background-image:url(data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHN0eWxlPSJjb2xvci1zY2hlbWU6bGlnaHQgb25seSIgd2lkdGg9IjQ1IiBoZWlnaHQ9IjQ1IiB2aWV3Qm94PSIwIDAgNDUgNDUiPjxnIGZpbGwtcnVsZT0iZXZlbm9kZCIgc3Ryb2tlPSIjMDAwIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZS13aWR0aD0iMS41Ij48ZyBzdHJva2U9Im5vbmUiPjxjaXJjbGUgY3g9IjYiIGN5PSIxMiIgcj0iMi43NSIvPjxjaXJjbGUgY3g9IjE0IiBjeT0iOSIgcj0iMi43NSIvPjxjaXJjbGUgY3g9IjIyLjUiIGN5PSI4IiByPSIyLjc1Ii8+PGNpcmNsZSBjeD0iMzEiIGN5PSI5IiByPSIyLjc1Ii8+PGNpcmNsZSBjeD0iMzkiIGN5PSIxMiIgcj0iMi43NSIvPjwvZz48cGF0aCBzdHJva2UtbGluZWNhcD0iYnV0dCIgZD0iTTkgMjZjOC41LTEuNSAyMS0xLjUgMjcgMGwyLjUtMTIuNUwzMSAyNWwtLjMtMTQuMS01LjIgMTMuNi0zLTE0LjUtMyAxNC41LTUuMi0xMy42TDE0IDI1IDYuNSAxMy41eiIvPjxwYXRoIHN0cm9rZS1saW5lY2FwPSJidXR0IiBkPSJNOSAyNmMwIDIgMS41IDIgMi41IDQgMSAxLjUgMSAxIC41IDMuNS0xLjUgMS0xLjUgMi41LTEuNSAyLjUtMS41IDEuNS41IDIuNS41IDIuNSA2LjUgMSAxNi41IDEgMjMgMCAwIDAgMS41LTEgMC0yLjUgMCAwIC41LTEuNS0xLTIuNS0uNS0yLjUtLjUtMiAuNS0zLjUgMS0yIDIuNS0yIDIuNS00LTguNS0xLjUtMTguNS0xLjUtMjcgMHoiLz48cGF0aCBmaWxsPSJub25lIiBzdHJva2UtbGluZWNhcD0iYnV0dCIgZD0iTTExIDM4LjVhMzUgMzUgMSAwIDAgMjMgMCIvPjxwYXRoIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2VjZWNlYyIgZD0iTTExIDI5YTM1IDM1IDEgMCAxIDIzIDBtLTIxLjUgMi41aDIwbS0yMSAzYTM1IDM1IDEgMCAwIDIyIDBtLTIzIDNhMzUgMzUgMSAwIDAgMjQgMCIvPjwvZz48L3N2Zz4=)}
+.bK{background-image:url(data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHN0eWxlPSJjb2xvci1zY2hlbWU6bGlnaHQgb25seSIgdmlld0JveD0iMCAwIDQ1IDQ1Ij48ZyBmaWxsPSJub25lIiBmaWxsLXJ1bGU9ImV2ZW5vZGQiIHN0cm9rZT0iIzAwMCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBzdHJva2Utd2lkdGg9IjEuNSI+PHBhdGggc3Ryb2tlLWxpbmVqb2luPSJtaXRlciIgZD0iTTIyLjUgMTEuNlY2Ii8+PHBhdGggZmlsbD0iIzAwMCIgc3Ryb2tlLWxpbmVjYXA9ImJ1dHQiIHN0cm9rZS1saW5lam9pbj0ibWl0ZXIiIGQ9Ik0yMi41IDI1czQuNS03LjUgMy0xMC41YzAgMC0xLTIuNS0zLTIuNXMtMyAyLjUtMyAyLjVjLTEuNSAzIDMgMTAuNSAzIDEwLjUiLz48cGF0aCBmaWxsPSIjMDAwIiBkPSJNMTEuNSAzN2EyMi4zIDIyLjMgMCAwIDAgMjEgMHYtN3M5LTQuNSA2LTEwLjVjLTQtNi41LTEzLjUtMy41LTE2IDRWMjd2LTMuNWMtMy41LTcuNS0xMy0xMC41LTE2LTQtMyA2IDUgMTAgNSAxMHoiLz48cGF0aCBzdHJva2UtbGluZWpvaW49Im1pdGVyIiBkPSJNMjAgOGg1Ii8+PHBhdGggc3Ryb2tlPSIjZWNlY2VjIiBkPSJNMzIgMjkuNXM4LjUtNCA2LTkuN0MzNC4xIDE0IDI1IDE4IDIyLjUgMjQuNnYyLjEtMi4xQzIwIDE4IDkuOSAxNCA3IDE5LjljLTIuNSA1LjYgNC44IDkgNC44IDkiLz48cGF0aCBzdHJva2U9IiNlY2VjZWMiIGQ9Ik0xMS41IDMwYzUuNS0zIDE1LjUtMyAyMSAwbS0yMSAzLjVjNS41LTMgMTUuNS0zIDIxIDBtLTIxIDMuNWM1LjUtMyAxNS41LTMgMjEgMCIvPjwvZz48L3N2Zz4=)}
+.nb{display:flex;align-items:center;gap:8px;flex-wrap:wrap;max-width:1000px;margin:0 auto 12px}
+.nb nav{margin-left:auto;display:flex;gap:4px;flex-wrap:wrap}.nb nav button{background:none;padding:7px 10px}.nb nav button.on{background:var(--hi)}
+.logo{background:none!important;padding:0!important;font:900 1.4rem Georgia,serif;letter-spacing:.07em;color:var(--ac)}
+.vw{max-width:1000px;margin:0 auto}
+.hero{display:flex;flex-wrap:wrap;gap:30px;align-items:center;justify-content:center;padding:14px 0}
+.hero h1{font:900 clamp(2.6rem,10vw,4.4rem)/1 Georgia,serif;letter-spacing:.04em;margin:0 0 12px}.hero h1 span{color:var(--ac)}
+.sub{max-width:420px;color:var(--mut);font-size:1rem;margin:0 0 16px}.cta{display:flex;gap:8px;flex-wrap:wrap}
+.pvb{display:grid;grid-template-columns:repeat(8,1fr);width:min(86vw,380px);aspect-ratio:1;border-radius:6px;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.35);transform:rotate(-3deg)}
+.pvb .q{cursor:default}
+.ft{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin-top:20px}
+.card{background:var(--pn);border-radius:10px;padding:14px}.card h3{margin:0 0 4px;font-size:1rem}.card p{margin:0;color:var(--mut);font-weight:500}
+.vw h2{margin:6px 0 12px}.tb{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+input[type=search]{flex:1;min-width:140px;font:inherit;color:var(--fg);background:var(--pn);border:1px solid var(--bd);border-radius:6px;padding:8px 10px}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}.chips button.on{background:var(--ac);color:#fff}
+.bgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.bt{display:flex;flex-direction:column;align-items:center;gap:4px;padding:12px 6px;background:var(--pn)}.bt small{color:var(--mut)}
+.ba{width:46px;height:46px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:26px;background:var(--hi);box-shadow:0 0 0 3px hsl(var(--h),55%,50%)}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:11px 0;border-bottom:1px solid var(--bd)}
+input[type=checkbox]{width:20px;height:20px;accent-color:var(--ac)}input[type=range]{accent-color:var(--ac)}
+.sw{display:flex;gap:8px}.sw button{width:34px;height:34px;padding:0;border-radius:50%;border:3px solid transparent}.sw button.on{border-color:var(--ac)}
+.vw p.t{color:var(--mut);font-weight:500;max-width:640px}
+footer{text-align:center;color:var(--mut);font-size:.8rem;margin-top:26px}
+#rk2{margin-top:10px;padding:8px 12px;border-radius:10px;background:#262422;color:#fff;font-size:14px}.rr{display:grid;grid-template-columns:1fr 48px 32px 48px;align-items:center;text-align:center;padding:3px 0}.rr span{text-align:left;font-weight:600}.rr i{width:26px;height:26px;margin:auto;border-radius:50%;display:flex;align-items:center;justify-content:center;font:800 12px system-ui}
+.bg{position:absolute;top:2%;right:2%;z-index:4;width:30%;height:30%;border-radius:50%;color:#fff;font:800 clamp(8px,2.3vw,13px)/1 system-ui;display:flex;align-items:center;justify-content:center;box-shadow:0 1px 3px rgba(0,0,0,.45)}
+u.fx{position:absolute;inset:8%;border-radius:50%;border:3px solid rgba(255,255,255,.95);z-index:4;pointer-events:none;text-decoration:none;animation:rg .5s ease-out forwards}
+u.fx.br{border-color:#1baca6;box-shadow:0 0 18px 6px #1baca6aa;animation-duration:.9s}
+@keyframes rg{to{transform:scale(2.4);opacity:0}}
+.sk{animation:sk .28s}@keyframes sk{25%{transform:translate(-3px,1px)}50%{transform:translate(3px,-1px)}75%{transform:translate(-2px,0)}}
+@keyframes sl{from{transform:translate(calc(var(--dx)*100%),calc(var(--dy)*100%))}}.pc.mv{animation:sl .17s ease-out;z-index:3}
+#tt{position:absolute;left:50%;top:8px;z-index:6;padding:6px 14px;border-radius:20px;color:#fff;font-weight:800;box-shadow:0 2px 10px rgba(0,0,0,.4);opacity:0;pointer-events:none}
+#tt.on{animation:tt 1.9s forwards}@keyframes tt{0%{opacity:0;transform:translate(-50%,-10px)}12%,80%{opacity:1;transform:translate(-50%,0)}100%{opacity:0;transform:translate(-50%,0)}}
+.cf{position:absolute;top:-14px;width:8px;height:12px;z-index:9;pointer-events:none;animation:cf linear forwards}
+@keyframes cf{to{transform:translateY(calc(var(--b) + 30px)) rotate(720deg)}}
+.q.h::before{content:"";position:absolute;inset:0;background:rgba(40,110,230,.45)}
+.cb{display:flex;gap:10px;align-items:flex-start;background:var(--hi);border-radius:8px;padding:10px;font-weight:500}.cb:empty{display:none}.ca{font-size:28px;line-height:1}
+.xm{background:linear-gradient(135deg,#8c1d2b,#1f6b3f);color:#fff;border-radius:12px;padding:14px;margin-bottom:16px;position:relative;overflow:hidden}
+.xm h2{margin:0 0 2px}.xm p{margin:0 0 10px;opacity:.92;font-weight:500;position:relative}
+.xb{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px;position:relative}
+.xb button{background:rgba(255,255,255,.15);color:#fff;display:flex;flex-direction:column;align-items:center;gap:3px;padding:10px 4px}.xb small{opacity:.9}
+.sn{position:absolute;top:-24px;color:#fff;pointer-events:none;opacity:.85;animation:sn linear infinite}@keyframes sn{to{transform:translateY(300px) rotate(180deg)}}
+.pz{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:8px}.pz button{text-align:left;background:var(--pn);display:flex;flex-direction:column;gap:3px}.pz small{color:var(--mut);font-weight:500}.pz .ok{color:var(--ac)}#ln h3{margin:6px 0 8px}
+</style>
+</head>
+<body>
+<header class="nb"><button class="logo" id="lg">♞ VARCHESS</button><nav>
+<button data-h="beranda">Beranda</button><button data-h="bot">Main</button><button data-h="main">Papan</button><button data-h="teka-teki">Teka-teki</button><button data-h="belajar">Belajar</button><button data-h="pelatih">Pelatih</button><button data-h="peringkat">Daftar &amp; Peringkat</button><button data-h="pengaturan">Pengaturan</button><button data-h="tentang">Tentang</button></nav></header>
+<section id="v-home" class="vw"><div class="xm" id="xm"><h2>🎄 Event Natal 2026</h2><p id="xd"></p><div class="xb" id="xb"></div></div><div class="hero"><div><h1>VAR<span>CHESS</span></h1>
+<p class="sub">Catur online dengan 300 bot dari pemula sampai master, penilaian langkah Brilian sampai Blunder, jam catur, efek, dan suara.</p>
+<div class="cta"><button class="pr" data-a="bot">Lawan Bot</button><button data-a="two">Main 2 Pemain</button><button data-a="set">Pengaturan</button></div></div><div class="pvb" id="pv"></div></div>
+<div class="ft"><div class="card"><h3>300 bot</h3><p>Rating 250 sampai 7000, dari si Pemula sampai Sang Legenda.</p></div>
+<div class="card"><h3>Penilaian langkah</h3><p>Brilian !!, Bagus !, Rumit !?, Terbaik ★, Sangat Baik 👍, Baik ✓, Buku 📖, Tidak Akurat ?!, Kesalahan ?, Terlewat ✗, dan Blunder ??.</p></div>
+<div class="card"><h3>Jam catur</h3><p>3 menit, 5 menit, 10 menit, atau 15 | 10 dengan tambahan waktu.</p></div>
+<div class="card"><h3>Teka-teki dan belajar</h3><p>Teka-teki tanpa batas, serta pelajaran pembukaan, gambit, taktik, dan akhir permainan.</p></div><div class="card"><h3>Pelatih virtual</h3><p>Komentar tiap langkah dan petunjuk dari Coach Bima atau Master Arkan.</p></div><div class="card"><h3>Efek dan suara</h3><p>Bidak meluncur, efek makan dan skak, konfeti, serta suara sintetis.</p></div></div></section>
+<section id="v-bots" class="vw" hidden><h2>Pilih lawan</h2>
+<div class="tb"><input type="search" id="bq" placeholder="Cari bot…" aria-label="Cari bot"><select id="bc" aria-label="Warna"><option value="w">Putih</option><option value="b">Hitam</option><option value="r">Acak</option></select>
+<select id="bt" aria-label="Waktu"><option value="0+0">Tanpa waktu</option><option value="180+0">3 menit</option><option value="300+0">5 menit</option><option value="600+0" selected>10 menit</option><option value="900+10">15 | 10</option></select><button id="br">Bot acak</button></div>
+<div class="chips" id="bf"></div><div class="bgrid" id="bl"></div></section>
+<section id="v-game" class="vw" hidden><div class="app">
+<div class="bc">
+<div class="pl" id="pt"></div>
+<div class="bw"><div id="bd" role="grid" aria-label="Papan catur"></div><div id="ov" hidden></div><div id="tt"></div></div>
+<div class="pl" id="pb"></div>
+</div>
+<aside class="sd">
+<div id="st"></div>
+<div class="ml" id="ml"></div>
+<div class="nv"><button id="b0" aria-label="Awal">«</button><button id="b1" aria-label="Mundur">‹</button><button id="b2" aria-label="Maju">›</button><button id="b3" aria-label="Terbaru">»</button></div>
+<div class="sm"><button id="fp">Putar</button><button id="un">Batalkan</button><button id="rs">Menyerah</button></div>
+<button id="ht">💡 Petunjuk pelatih</button><div class="cb" id="cb"></div><div class="sm" style="grid-template-columns:1fr 1fr"><button id="mn">Menu</button><button id="nw" class="pr" style="padding:8px">Main lagi</button></div>
+</aside></div></section>
+<section id="v-puz" class="vw" hidden><h2>Teka-teki</h2><p class="t" id="pg"></p><div class="tb"><button class="pr" id="pr">Lanjutkan teka-teki</button></div><div class="pz" id="pz"></div><div class="tb" style="margin-top:12px"><button id="pm">Muat lebih banyak</button></div></section>
+<section id="v-learn" class="vw" hidden><h2>Belajar catur</h2><p class="t">Pilih pelajaran, lalu gunakan tombol ‹ › di papan untuk melihat langkah demi langkah bersama pelatih.</p><div class="tb"><input type="search" id="lq" placeholder="Cari pelajaran… (mis. Alien)" aria-label="Cari pelajaran"></div><div id="ln"></div></section>
+<section id="v-coach" class="vw" hidden><h2>Pelatih</h2><p class="t">Pelatih memberi komentar tiap langkahmu, petunjuk langkah terbaik, dan membimbing teka-teki serta tutorial.</p><div class="ft" id="cl"></div></section>
+<section id="v-set" class="vw" hidden><h2>Pengaturan</h2><div class="card" id="sg"></div></section>
+<section id="v-rank" class="vw" hidden><h2>Daftar &amp; Peringkat</h2><div class="card"><p class="t" id="me"></p><div class="tb"><input type="search" id="uname" maxlength="16" placeholder="Nama pemain…" aria-label="Nama pemain"><button class="pr" id="reg">Daftar / Masuk</button></div><p class="t">Peringkat dibagikan online ke semua pemain. Akunmu terikat pada perangkat ini. Lihat status di atas: online atau offline.</p></div><div class="ft" id="lb"></div></section>
+<section id="v-about" class="vw" hidden><h2>Tentang VARCHESS</h2><div class="card"><p class="t">VARCHESS adalah game catur gratis yang berjalan penuh di browser. Penilaian langkah dihitung dengan pencarian 3 lapis: Brilian (!!) berarti pengorbanan jitu yang tetap menjaga posisi bagus, Hebat / Bagus (!) langkah kuat yang menjaga evaluasi, Menarik (!?) langkah spekulatif berpotensi taktis, Meragukan (?!) kurang presisi, Salah (?) menurunkan evaluasi secara signifikan, dan Blunder (??) kesalahan fatal.</p><p class="t">Gambar bidak: set cburnett oleh Colin M.L. Burnett (lisensi GPL/BSD/GFDL).</p><p class="t"><b>Pembuat: Alvaro S.A</b></p></div></section>
+<footer>VARCHESS · Catur untuk semua</footer>
+<script>
+const $=id=>document.getElementById(id);
+const G={r:'♜',n:'♞',b:'♝',q:'♛',k:'♚',p:'♟'},pv={p:1,n:3,b:3,r:5,q:9,k:0},init={p:8,n:2,b:2,r:2,q:1},LN={1:'Mudah',2:'Sedang',4:'Sulit'};
+const N=[[1,2],[2,1],[-1,2],[-2,1],[1,-2],[2,-1],[-1,-2],[-2,-1]],O=[[1,0],[-1,0],[0,1],[0,-1]],D=[[1,1],[1,-1],[-1,1],[-1,-1]],K=O.concat(D);
+const start=()=>({b:[...'rnbqkbnrpppppppp',...Array(32).fill(''),...'PPPPPPPPRNBQKBNR'],c:'KQkq',ep:-1,w:true,h:0});
+let P,M,CK,vi=0,sel=-1,LM=[],res=null,fl=false,vs=true,hw=true,dp=2,base=0,inc=0,tm=[0,0],lt=0,tk=0,pend=null,ovx=false,S;
+const nm=s=>'abcdefgh'[s&7]+(8-(s>>3));
+const PN=p=>(p<'a'?'w':'b')+p.toUpperCase();
+const fmt=s=>{s=Math.ceil(s);return(s/60|0)+':'+String(s%60).padStart(2,'0')};
+
+function att(b,s,w){
+  const r=s>>3,c=s&7,g=(R,C)=>R>=0&&R<8&&C>=0&&C<8?b[R*8+C]:null,P=x=>w?x.toUpperCase():x,pr=w?r+1:r-1;
+  if(g(pr,c-1)===P('p')||g(pr,c+1)===P('p'))return 1;
+  for(const[a,d]of N)if(g(r+a,c+d)===P('n'))return 1;
+  for(const[a,d]of K)if(g(r+a,c+d)===P('k'))return 1;
+  for(const[a,d]of K){let R=r+a,C=c+d,x;while((x=g(R,C))==='')R+=a,C+=d;
+    if(x&&(x===P('q')||x===P(a&&d?'b':'r')))return 1}
+  return 0}
+const inC=(X,w)=>att(X.b,X.b.indexOf(w?'K':'k'),!w);
+function gen(X,s){
+  const b=X.b,p=b[s],w=p<'a',t=p.toLowerCase(),r=s>>3,c=s&7,m=[];
+  const g=(R,C)=>R>=0&&R<8&&C>=0&&C<8?b[R*8+C]:null,add=(R,C,f)=>m.push({f:s,t:R*8+C,...f}),en=x=>x&&(x<'a')!==w;
+  if(t==='p'){
+    const d=w?-1:1;
+    if(g(r+d,c)===''){add(r+d,c);if(r===(w?6:1)&&g(r+2*d,c)==='')add(r+2*d,c,{dp:1})}
+    for(const dc of[-1,1]){const x=g(r+d,c+dc);
+      if(x&&en(x))add(r+d,c+dc);else if(x===''&&(r+d)*8+c+dc===X.ep)add(r+d,c+dc,{ep:1})}
+  }else if(t==='n'||t==='k'){
+    for(const[a,d]of t==='n'?N:K){const x=g(r+a,c+d);if(x===''||en(x))add(r+a,c+d)}
+    if(t==='k'&&s===(w?60:4)&&!att(b,s,!w)){
+      if(X.c.includes(w?'K':'k')&&!b[s+1]&&!b[s+2]&&!att(b,s+1,!w)&&!att(b,s+2,!w))add(r,c+2,{cs:1});
+      if(X.c.includes(w?'Q':'q')&&!b[s-1]&&!b[s-2]&&!b[s-3]&&!att(b,s-1,!w)&&!att(b,s-2,!w))add(r,c-2,{cs:-1})}
+  }else for(const[a,d]of t==='b'?D:t==='r'?O:K){let R=r+a,C=c+d,x;
+    while((x=g(R,C))===''){add(R,C);R+=a;C+=d}
+    if(en(x))add(R,C)}
+  return m}
+function mk(X,m){
+  const b=X.b.slice(),p=b[m.f];let c=X.c,ep=-1;
+  b[m.t]=p;b[m.f]='';
+  if(m.ep)b[m.t+(p<'a'?8:-8)]='';
+  if(m.cs){const r=m.f&~7;if(m.cs>0){b[r+5]=b[r+7];b[r+7]=''}else{b[r+3]=b[r];b[r]=''}}
+  if((p==='P'&&m.t<8)||(p==='p'&&m.t>55)){const q=m.pr||'q';b[m.t]=p<'a'?q.toUpperCase():q}
+  if(m.dp)ep=(m.f+m.t)/2;
+  for(const q of[m.f,m.t]){
+    if(q===60)c=c.replace(/[KQ]/g,'');if(q===4)c=c.replace(/[kq]/g,'');
+    if(q===63)c=c.replace('K','');if(q===56)c=c.replace('Q','');
+    if(q===7)c=c.replace('k','');if(q===0)c=c.replace('q','')}
+  return{b,c,ep,w:!X.w,h:(p==='P'||p==='p'||X.b[m.t]||m.ep)?0:X.h+1}}
+const leg=(X,s)=>gen(X,s).filter(m=>!inC(mk(X,m),X.w));
+function all(X){const o=[];X.b.forEach((p,s)=>{if(p&&(p<'a')===X.w)o.push(...leg(X,s))});return o}
+
+function san(X,m){
+  const p=X.b[m.f],t=p.toLowerCase(),cp=X.b[m.t]||m.ep;let s;
+  if(m.cs)s=m.cs>0?'O-O':'O-O-O';
+  else{
+    const o=t==='p'?[]:all(X).filter(x=>x.t===m.t&&x.f!==m.f&&X.b[x.f]===p);
+    s=t==='p'?(cp?'abcdefgh'[m.f&7]+'x':''):t.toUpperCase()+(o.length?(o.some(x=>(x.f&7)===(m.f&7))?(o.some(x=>x.f>>3===m.f>>3)?nm(m.f):8-(m.f>>3)):'abcdefgh'[m.f&7]):'')+(cp?'x':'');
+    s+=nm(m.t)+(m.pr?'='+m.pr.toUpperCase():'')}
+  const n=mk(X,m);return s+(inC(n,n.w)?(all(n).length?'+':'#'):'')}
+
+function ev(b){let a=0;b.forEach((x,s)=>{if(!x)return;
+  const t=x.toLowerCase(),w=x<'a',cd=Math.abs((s>>3)-3.5)+Math.abs((s&7)-3.5);
+  a+=(w?1:-1)*(pv[t]*100+((t==='p'||t==='n'||t==='b')?(7-cd)*4:0)+(t==='p'?(w?6-(s>>3):(s>>3)-1)*6:0))});return a}
+function ng(X,d,a,b){
+  if(!d)return(X.w?1:-1)*ev(X.b);
+  const ms=all(X);if(!ms.length)return inC(X,X.w)?-1e5-d:0;
+  ms.sort((p,q)=>(!!X.b[q.t])-(!!X.b[p.t]));
+  for(const m of ms){const sc=-ng(mk(X,m),d-1,-b,-a);if(sc>a)a=sc;if(a>=b)break}
+  return a}
+function ai(){
+  const r=BOT.r,b=BK[key(S)];
+  if(b&&r>=900){const l=LM.filter(m=>b.has(m.f*64+m.t));if(l.length)return pk(l)}
+  if(Math.random()<(950-r)/1400)return pk(LM);
+  return think(S,r<900?1:r<1700?2:r<2400?3:r<3500?4:20,r<3500?1500:Math.min(3000,1500+(r-3500)*.43),Math.max(0,(2100-r)/10),r>=900)}
+
+const key=X=>{let e=-1;if(X.ep>=0){const q=X.ep+(X.w?8:-8);if([-1,1].some(d=>(q+d>>3)===(q>>3)&&X.b[q+d]===(X.w?'P':'p')))e=X.ep}return X.b.map(x=>x||'.').join('')+X.w+X.c+e};
+const ins=b=>{const o=[];b.forEach((x,i)=>{if(x&&x.toLowerCase()!=='k')o.push([x.toLowerCase(),((i>>3)+(i&7))%2])});return !o.length||(o.length===1&&'nb'.includes(o[0][0]))||o.every(p=>p[0]==='b'&&p[1]===o[0][1])};
+const noMate=(b,w)=>{const o=b.filter(x=>x&&(x<'a')===w&&x.toLowerCase()!=='k');return !o.length||(o.length===1&&'nb'.includes(o[0].toLowerCase()))};
+
+function play(m){
+  if(LS||(PZ&&!pzCheck(m)))return;
+  if(!PZ&&!ST.users[ST.user]&&(!vs||S.w===hw)){sel=-1;pend=null;return go2('peringkat')}
+  m={...m};if(S.b[m.f].toLowerCase()==='p'&&(m.t<8||m.t>55))m.pr=m.pr||'q';
+  const s=san(S,m),w=S.w,cp=!!(S.b[m.t]||m.ep),cl=!ST.rate||PZ?null:BK[key(S)]&&BK[key(S)].has(m.f*64+m.t)?{k:'bk'}:rate(S,m);
+  P.push(mk(S,m));M.push({f:m.f,t:m.t,s,cl});animNow=true;HT=null;
+  tm[w?0:1]+=inc;CK.push(tm.slice());sel=-1;lt=Date.now();upd();fx(m,cp,!vs||w===hw?cl:null);xmCheck();if(PZ)pzNext()}
+function upd(){
+  S=P[P.length-1];vi=P.length-1;LM=all(S);
+  if(!res){
+    if(!LM.length)res=inC(S,S.w)?'Skakmat! '+(S.w?'Hitam':'Putih')+' menang':'Remis: stalemate';
+    else if(S.h>=100)res='Remis: aturan 50 langkah';
+    else if(ins(S.b))res='Remis: material tidak cukup';
+    else if(P.filter(x=>key(x)===key(S)).length>=3)res='Remis: posisi berulang tiga kali'}
+  draw();
+  if(vs&&!res&&S.w!==hw){const k=tk;setTimeout(()=>{if(k===tk&&!res&&S.w!==hw)play(ai())},350)}}
+
+function bar(w){
+  const X=P[vi];let cp='';
+  for(const t of'qrbnp')cp+=('<i class="mc '+(w?'b':'w')+t.toUpperCase()+'"></i>').repeat(Math.max(0,init[t]-X.b.filter(x=>x===(w?t:t.toUpperCase())).length));
+  const df=X.b.reduce((a,x)=>a+(x?(x<'a'?1:-1)*pv[x.toLowerCase()]:0),0)*(w?1:-1);
+  const name=vs?(w===hw?(ST.user||'Kamu'):BOT.n+' ('+BOT.r+')'):(w?'Putih':'Hitam');
+  return'<div class="av">'+(vs&&w!==hw?BOT.a:'<i class="mc '+(w?'w':'b')+'K"></i>')+'</div><div class="pn"><div>'+name+'</div><div class="cp">'+cp+(df>0?'<em>+'+df+'</em>':'')+'</div></div>'+(base?'<div class="ck" id="k'+(w?'w':'b')+'"></div>':'')}
+function clk(){if(!base)return;['w','b'].forEach((c,i)=>{const e=$('k'+c);if(!e)return;e.textContent=fmt(tm[i]);e.className='ck'+(!res&&S.w===!i?' on':'')+(tm[i]<20?' lo':'')})}
+
+function draw(){
+  const an=animNow&&ST.anim;animNow=false;
+  const live=vi===P.length-1,X=P[vi],lm=vi?M[vi-1]:null,kp=inC(X,X.w)?X.b.indexOf(X.w?'K':'k'):-1;
+  const tg=new Map(live&&sel>=0&&ST.dots?LM.filter(m=>m.f===sel).map(m=>[m.t,m]):[]);
+  $('bd').innerHTML=X.b.map((_,i)=>{
+    const s=fl?63-i:i,p=X.b[s],r=s>>3,c=s&7;
+    let cl='q'+((r+c)%2?' d':'')+(lm&&(lm.f===s||lm.t===s)?' l':'')+(s===sel&&live?' s':'')+(s===kp?' k':'')+(HT&&live&&(HT[0]===s||HT[1]===s)?' h':'');
+    if(tg.has(s))cl+=(p||tg.get(s).ep)?' c':' t';
+    return'<div class="'+cl+'" data-i="'+i+'">'+(i%8===0?'<i class="rk">'+(8-r)+'</i>':'')+(i>>3===7?'<i class="fl">'+'abcdefgh'[c]+'</i>':'')+(p?'<div class="pc '+PN(p)+(an&&lm&&lm.t===s?' mv" style="--dx:'+(dc(lm.f)-dc(lm.t))+';--dy:'+(dr(lm.f)-dr(lm.t))+'':'')+'"></div>':'')+(lm&&lm.cl&&lm.t===s?'<b class="bg" style="background:'+CL[lm.cl.k].c+'">'+CL[lm.cl.k].s+'</b>':'')+'</div>'}).join('');
+  $('pt').innerHTML=bar(fl);$('pb').innerHTML=bar(!fl);clk();
+  const mb=k=>'<button data-v="'+(k+1)+'"'+(k+1===vi?' class="on"':'')+'>'+M[k].s+(M[k].cl&&/^([!?★✓✗]|📖|👍)/u.test(CL[M[k].cl.k].s)?CL[M[k].cl.k].s:'')+'</button>';
+  let h='';for(let i=0;i<M.length;i+=2)h+='<div class="r"><i>'+(i/2+1)+'</i>'+mb(i)+(M[i+1]?mb(i+1):'<span></span>')+'</div>';
+  $('ml').innerHTML=h;rekap();if(live)$('ml').scrollTop=1e6;
+  $('st').textContent=res||(inC(S,S.w)?'Skak! ':'')+'Giliran '+(S.w?'Putih':'Hitam')+(vs&&S.w!==hw?' (komputer berpikir…)':'');
+  if(PZ||LS)$('st').textContent=PZ?'Teka-teki '+(PZ.i+1)+': '+PZ.p.title+'. '+(res||'Giliran '+(S.w?'Putih':'Hitam')):LS.t+' (pakai tombol ‹ ›)';
+  const ov=$('ov');
+  if(pend){ov.hidden=false;ov.innerHTML='<div class="bx pm">'+[...'qrbn'].map(l=>'<button data-l="'+l+'"><i class="mc '+(S.w?'w':'b')+l.toUpperCase()+'"></i></button>').join('')+'</div>'}
+  else if(res&&!ovx){ov.hidden=false;ov.innerHTML='<div class="bx"><h2>'+res+'</h2>'+(PZ?'<button id="pzn" class="pr">Teka-teki berikutnya</button>':'<button id="nw2" class="pr">Game baru</button>')+'<button id="vw">Lihat papan</button></div>'}
+  else ov.hidden=true}
+
+$('bd').onclick=e=>{
+  if(skip)return;const q=e.target.closest('.q');if(!q||res||pend||vi!==P.length-1||(vs&&S.w!==hw))return;
+  const s=fl?63-q.dataset.i:+q.dataset.i,ms=LM.filter(m=>m.f===sel&&m.t===s);
+  if(ms.length){tryMove(ms[0]);return}
+  const p=S.b[s];sel=p&&(p<'a')===S.w&&s!==sel?s:-1;draw()};
+let dg=null,skip=false;
+const tryMove=m=>{if(S.b[m.f].toLowerCase()==='p'&&(m.t<8||m.t>55)){pend=m;draw()}else play(m)};
+$('bd').addEventListener('pointerdown',e=>{
+  const q=e.target.closest('.q');if(!q||res||pend||vi!==P.length-1||(vs&&S.w!==hw))return;
+  const s=fl?63-q.dataset.i:+q.dataset.i,p=S.b[s];if(!p||(p<'a')!==S.w)return;
+  dg={s,x:e.clientX,y:e.clientY,g:null,cls:'pc '+PN(p)}});
+addEventListener('pointermove',e=>{
+  if(!dg)return;
+  if(!dg.g){
+    if(Math.hypot(e.clientX-dg.x,e.clientY-dg.y)<6)return;
+    sel=dg.s;draw();
+    const o=$('bd').children[fl?63-dg.s:dg.s].querySelector('.pc');if(o)o.style.opacity=.3;
+    const g=document.createElement('div'),w=$('bd').offsetWidth/8*1.1;
+    g.className=dg.cls;g.style.cssText='position:fixed;pointer-events:none;z-index:9;width:'+w+'px;height:'+w+'px';
+    document.body.append(g);dg.g=g;dg.w=w}
+  dg.g.style.left=e.clientX-dg.w/2+'px';dg.g.style.top=e.clientY-dg.w/2+'px'});
+addEventListener('pointerup',e=>{
+  if(!dg)return;const d=dg;dg=null;if(!d.g)return;
+  d.g.remove();skip=true;setTimeout(()=>skip=false);
+  const q=document.elementFromPoint(e.clientX,e.clientY),c=q&&q.closest('.q');
+  if(c){const s=fl?63-c.dataset.i:+c.dataset.i,m=LM.find(m=>m.f===d.s&&m.t===s);if(m){tryMove(m);return}}
+  draw()});
+addEventListener('pointercancel',()=>{if(dg){if(dg.g)dg.g.remove();dg=null;draw()}});
+$('ov').onclick=e=>{
+  const b=e.target.closest('button');
+  if(b&&b.dataset.l){const m={...pend,pr:b.dataset.l};pend=null;play(m)}
+  else if(b&&b.id==='nw2')fresh();else if(b&&b.id==='pzn')pzStart(PZ.i+1);
+  else if(b&&b.id==='vw'){ovx=true;draw()}
+  else if(pend&&e.target.id==='ov'){pend=null;draw()}};
+$('ml').onclick=e=>{const b=e.target.closest('button');if(b)go(+b.dataset.v)};
+const go=n=>{vi=Math.max(0,Math.min(P.length-1,n));sel=-1;draw();if(LS)say(note(vi))};
+$('b0').onclick=()=>go(0);$('b1').onclick=()=>go(vi-1);$('b2').onclick=()=>go(vi+1);$('b3').onclick=()=>go(1e3);
+document.onkeydown=e=>{if(e.key==='ArrowLeft')go(vi-1);if(e.key==='ArrowRight')go(vi+1)};
+$('fp').onclick=()=>{fl=!fl;draw()};
+$('un').onclick=()=>{if(PZ)return pzStart(PZ.i);if(LS)return;
+  if(!M.length)return;cheat=true;tk++;res=null;ovx=false;
+  const pop=()=>{P.pop();M.pop();CK.pop();S=P[P.length-1]};
+  pop();if(vs&&S.w!==hw&&M.length)pop();
+  tm=CK[CK.length-1].slice();lt=Date.now();upd()};
+$('rs').onclick=()=>{if(PZ)return hint();if(LS)return;
+  if(res||!M.length)return;ovx=false;
+  res=vs?'Kamu menyerah. Komputer menang':(S.w?'Putih':'Hitam')+' menyerah. '+(S.w?'Hitam':'Putih')+' menang';draw()};
+function fresh(){
+  rec=cheat=false;
+  tk++;vs=CFG.vs;hw=CFG.hw;BOT=CFG.bot;fl=vs&&!hw;
+  [base,inc]=CFG.tc.split('+').map(Number);tm=[base,base];
+  HT=null;P=[start()];M=[];CK=[tm.slice()];sel=-1;res=null;pend=null;ovx=false;lt=Date.now();upd()}
+$('nw').onclick=()=>PZ?pzStart(PZ.i):LS?lessonStart(LS.i):fresh();$('mn').onclick=()=>go2('beranda');
+setInterval(()=>{
+  const n=Date.now(),i=S.w?0:1;
+  if(!res&&base&&M.length>=2&&!$('v-game').hidden){tm[i]-=(n-lt)/1000;
+    if(tm[i]<=0){tm[i]=0;res=noMate(S.b,!S.w)?'Remis: waktu habis, lawan tidak cukup material untuk skakmat':(S.w?'Putih':'Hitam')+' kehabisan waktu. '+(S.w?'Hitam':'Putih')+' menang';draw()}}
+  lt=n;clk()},200);
+
+const FN='Andi Budi Citra Dewi Eka Fajar Gita Hadi Indra Joko Kirana Laras Mira Nadia Oka Putri Qori Rangga Sari Tegar Umar Vina Wawan Yoga Zahra Alex Maria Ivan Chen Sofia'.split(' ');
+const TT=['si Pemula','si Santai','si Penasaran','si Gesit','si Cerdik','si Tangguh','si Taktis','si Jenius','Sang Master','Sang Legenda'];
+const EM=['🐣','🐥','🐢','🐰','🐼','🦊','🐯','🦉','🐺','🦅','🐬','🦈','🐲','🦁','🦄','🐙','🤖','👾','🧠','👑'];
+const BOTS=Array.from({length:300},(_,i)=>{const r=250+Math.round(i*6750/299);return{i,r,n:FN[(i*7+3)%30]+' '+TT[i/30|0],a:EM[(i*3)%20],d:r<900?1:r<1700?2:r<2400?3:4,nz:Math.max(2,(2100-r)/10),rp:Math.max(0,(950-r)/1400)}});
+let BOT=BOTS[40],CFG={vs:true,bot:BOTS[40],hw:true,tc:'600+0'},animNow=false;
+const CL={br:{t:'Brilian',s:'!!',c:'#26c2a3'},gr:{t:'Bagus',s:'!',c:'#749bbf'},tr:{t:'Rumit',s:'!?',c:'#7b68ee'},be:{t:'Terbaik',s:'★',c:'#81b64c'},ex:{t:'Sangat Baik',s:'👍',c:'#81b64c'},go:{t:'Baik',s:'✓',c:'#95b776'},bk:{t:'Buku',s:'📖',c:'#d5a47d'},in:{t:'Tidak Akurat',s:'?!',c:'#f7c631'},mi:{t:'Kesalahan',s:'?',c:'#ffa459'},ms:{t:'Terlewat',s:'✗',c:'#ff7769'},bl:{t:'Blunder',s:'??',c:'#fa412d'}};
+const dc=s=>fl?7-(s&7):s&7,dr=s=>fl?7-(s>>3):s>>3;
+function rekap(){
+  let e=$('rk2');if(!e){e=document.createElement('div');e.id='rk2';$('ml').after(e)}
+  const n={};M.forEach((x,i)=>{if(x.cl){(n[x.cl.k]=n[x.cl.k]||[0,0])[i%2]++}});
+  e.hidden=!ST.rate||!Object.keys(n).length;
+  e.innerHTML='<div class="rr"><span></span><b>Putih</b><span></span><b>Hitam</b></div>'+Object.keys(CL).map(k=>{const v=n[k]||[0,0],c=CL[k].c;return'<div class="rr"><span>'+CL[k].t+'</span><b style="color:'+c+'">'+v[0]+'</b><i style="background:'+c+'">'+CL[k].s+'</i><b style="color:'+c+'">'+v[1]+'</b></div>'}).join('')}
+function rate(X,m){
+  const ms=all(X),sc=ms.map(x=>-ng(mk(X,x),2,-1e9,1e9)),i=ms.findIndex(x=>x.f===m.f&&x.t===m.t),sp=sc[i],sb=Math.max(...sc),loss=sb-sp;
+  const oth=Math.max(...sc.filter((_,j)=>j!==i),-1e9),p=X.b[m.f],t=p.toLowerCase(),cv=pv[(X.b[m.t]||'p').toLowerCase()]*(X.b[m.t]||m.ep?1:0);
+  const sac=t!=='p'&&t!=='k'&&pv[t]>=3&&cv<pv[t]&&att(mk(X,m).b,m.t,!X.w);
+  let k=loss<=5?'be':loss<=40?'ex':loss<=90?'go':loss<=150?'in':loss<=300?'mi':'bl';
+  if(loss>=150&&sb>=200&&sp>-100)k='ms';
+  if(loss<=5&&ms.length>1&&sb-oth>=150)k='gr';
+  const Y=mk(X,m);
+  if(loss<=10&&sac&&sp>-100&&sb<500)k='br';else if(loss<=90&&(sac||(loss>5&&inC(Y,Y.w))))k='tr';
+  return{k,loss}}
+const ST={snd:true,vol:.6,fx:true,anim:true,dots:true,rate:true,theme:'auto',board:'hijau',coach:'bima',solved:[],xm:[]};
+try{Object.assign(ST,JSON.parse(localStorage.getItem('vc')||'{}'))}catch(e){}
+const BD={hijau:['#ebecd0','#779556'],cokelat:['#f0d9b5','#b58863'],biru:['#dee3e6','#8ca2ad'],abu:['#e8e8e8','#8a8a8a'],ungu:['#efefef','#8877b7'],natal:['#f8f1e5','#b53a3a']};
+function apply(){const r=document.documentElement,b=BD[ST.board]||BD.hijau;r.style.setProperty('--sl',b[0]);r.style.setProperty('--sd',b[1]);
+  if(ST.theme==='auto')r.removeAttribute('data-theme');else r.setAttribute('data-theme',ST.theme);try{localStorage.setItem('vc',JSON.stringify(ST))}catch(e){}}
+let AC;
+const tn=(f,d,ty,v,at,f2)=>{const t=AC.currentTime+(at||0),o=AC.createOscillator(),g=AC.createGain();o.type=ty;o.frequency.setValueAtTime(f,t);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t+d);g.gain.setValueAtTime(v*ST.vol,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g);g.connect(AC.destination);o.start(t);o.stop(t+d)};
+function snd(k){if(!ST.snd)return;try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();
+  const A={mv:()=>tn(190,.09,'triangle',.9,0,70),cp:()=>{tn(150,.14,'square',.35,0,50);tn(420,.05,'triangle',.5)},ck:()=>{tn(880,.12,'sine',.5);tn(660,.18,'sine',.5,.1)},cs:()=>{tn(190,.08,'triangle',.9,0,70);tn(190,.08,'triangle',.9,.12,70)},pr:()=>[523,659,784,1047].forEach((f,i)=>tn(f,.15,'sine',.5,i*.06)),br:()=>[659,784,988,1319,1568].forEach((f,i)=>tn(f,.28,'sine',.5,i*.07)),bl:()=>tn(300,.5,'sawtooth',.25,0,90),end:()=>[392,494,587,784].forEach((f,i)=>tn(f,.5,'triangle',.5,i*.12))};A[k]()}catch(e){}}
+function toast(t,c){const e=$('tt');e.textContent=t;e.style.background=c;e.classList.remove('on');void e.offsetWidth;e.classList.add('on')}
+function confetti(){const b=document.querySelector('.bw');for(let i=0;i<48;i++){const e=document.createElement('i');e.className='cf';e.style.cssText='left:'+Math.random()*100+'%;background:hsl('+Math.random()*360+',80%,60%);animation-delay:'+Math.random()*.6+'s;animation-duration:'+(1.6+Math.random()*1.4)+'s';b.append(e);setTimeout(()=>e.remove(),3600)}}
+function fx(m,cp,cl){
+  const ck=inC(S,S.w),win=res&&/menang/.test(res);
+  snd(win||res?'end':cl&&cl.k==='br'?'br':cl&&cl.k==='bl'?'bl':ck?'ck':m.cs?'cs':m.pr?'pr':cp?'cp':'mv');
+  if(!ST.fx)return;
+  const q=$('bd').children[dr(m.t)*8+dc(m.t)];if(q){const u=document.createElement('u');u.className='fx'+(cl&&cl.k==='br'?' br':'');q.append(u)}
+  if(cp||ck){const b=$('bd');b.classList.remove('sk');void b.offsetWidth;b.classList.add('sk')}
+  if(cl&&TX[ST.coach])say(pk(TX[ST.coach][cl.k]));if(cl)toast(M[M.length-1].s+' '+CL[cl.k].s+' '+CL[cl.k].t,CL[cl.k].c);
+  if(win&&(!vs||res.includes((hw?'Putih':'Hitam')+' menang')))confetti()}
+const route=()=>{const h=location.hash.slice(1)||'beranda',v={beranda:'home',bot:'bots',main:'game','teka-teki':'puz',belajar:'learn',pelatih:'coach',pengaturan:'set',tentang:'about',peringkat:'rank'}[h]||'home';
+  document.querySelectorAll('.vw').forEach(e=>e.hidden=e.id!=='v-'+v);
+  document.querySelectorAll('.nb nav button').forEach(b=>b.classList.toggle('on',b.dataset.h===h));scrollTo(0,0)};
+const go2=h=>location.hash==='#'+h?route():location.hash='#'+h;
+addEventListener('hashchange',route);
+document.querySelectorAll('.nb nav button').forEach(b=>b.onclick=()=>go2(b.dataset.h));
+$('lg').onclick=()=>go2('beranda');
+function startGame(o){if(!ST.users[ST.user])return go2('peringkat');const c=$('bc').value;CFG={vs:o.vs,bot:o.bot||CFG.bot,hw:c==='r'?Math.random()<.5:c==='w',tc:$('bt').value};PZ=LS=null;fresh();go2('main')}
+document.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>({bot:()=>go2('bot'),two:()=>startGame({vs:false}),set:()=>go2('pengaturan')})[b.dataset.a]());
+const RG=[['Semua',0,9999],['Pemula',0,800],['Menengah',800,1600],['Mahir',1600,2200],['Master',2200,3500],['Dewa',3500,9999]];let rf=0;
+function bots(){const q=$('bq').value.toLowerCase(),[,lo,hi]=RG[rf];
+  $('bf').innerHTML=RG.map((g,i)=>'<button data-f="'+i+'"'+(i===rf?' class="on"':'')+'>'+g[0]+'</button>').join('');
+  $('bl').innerHTML=BOTS.filter(b=>b.r>=lo&&b.r<hi&&b.n.toLowerCase().includes(q)).map(b=>'<button class="bt" data-i="'+b.i+'"><span class="ba" style="--h:'+(120-b.r/3000*120|0)+'">'+b.a+'</span><b>'+b.n+'</b><small>Rating '+b.r+'</small></button>').join('')||'<p class="t">Bot tidak ditemukan.</p>'}
+$('bf').onclick=e=>{const b=e.target.closest('button');if(b){rf=+b.dataset.f;bots()}};
+$('bl').onclick=e=>{const b=e.target.closest('.bt');if(b)startGame({vs:true,bot:BOTS[b.dataset.i]})};
+$('bq').oninput=bots;$('br').onclick=()=>startGame({vs:true,bot:BOTS[Math.random()*300|0]});
+const SG=[['snd','Suara'],['fx','Efek visual (cincin, getar, konfeti)'],['anim','Animasi gerak bidak'],['dots','Tanda langkah legal'],['rate','Penilaian langkah (Brilian, Blunder, dst.)']];
+function sets(){$('sg').innerHTML=SG.map(([k,t])=>'<label class="row"><span>'+t+'</span><input type="checkbox" data-k="'+k+'"'+(ST[k]?' checked':'')+'></label>').join('')+
+  '<label class="row"><span>Volume</span><input type="range" data-k="vol" min="0" max="1" step=".05" value="'+ST.vol+'"></label>'+
+  '<label class="row"><span>Pelatih</span><select data-k="coach">'+[['bima','Coach Bima'],['arkan','Master Arkan'],['off','Mati']].map(o=>'<option value="'+o[0]+'"'+(ST.coach===o[0]?' selected':'')+'>'+o[1]+'</option>').join('')+'</select></label>'+'<label class="row"><span>Tema halaman</span><select data-k="theme">'+[['auto','Otomatis'],['light','Terang'],['dark','Gelap']].map(o=>'<option value="'+o[0]+'"'+(ST.theme===o[0]?' selected':'')+'>'+o[1]+'</option>').join('')+'</select></label>'+
+  '<div class="row"><span>Warna papan</span><div class="sw">'+Object.keys(BD).map(k=>'<button data-b="'+k+'" title="'+k+'" aria-label="'+k+'" class="'+(ST.board===k?'on':'')+'" style="background:linear-gradient(135deg,'+BD[k][0]+' 50%,'+BD[k][1]+' 50%)"></button>').join('')+'</div></div>'}
+$('sg').onchange=$('sg').oninput=e=>{const t=e.target,k=t.dataset.k;if(!k)return;ST[k]=t.type==='checkbox'?t.checked:t.type==='range'?+t.value:t.value;apply();if(k==='snd'||k==='vol')snd('mv');draw()};
+$('sg').onclick=e=>{const b=e.target.closest('[data-b]');if(b){ST.board=b.dataset.b;apply();sets()}};
+(function(){const a=[];for(const ch of'r1bqk2r/pppp1ppp/2n2n2/2b1p3/2B1P3/2N2N2/PPPP1PPP/R1BQK2R'.replace(/\//g,''))/\d/.test(ch)?a.push(...Array(+ch).fill('')):a.push(ch);
+  $('pv').innerHTML=a.map((p,i)=>'<div class="q'+(((i>>3)+(i&7))%2?' d':'')+(i===45||i===62?' l':'')+'">'+(p?'<div class="pc '+PN(p)+'"></div>':'')+(i===45?'<b class="bg" style="background:#1baca6">!!</b>':'')+'</div>').join('')})();
+
+let PZ=null,LS=null,HT=null;
+const PUZ=[{"fen":"6k1/5ppp/8/8/8/8/5PPP/4R1K1 w - - 0 1","title":"Mate lorong belakang","t":"m1","m":[[60,4]]},{"fen":"7k/R7/8/8/8/8/8/1R4K1 w - - 0 1","title":"Mate dua benteng","t":"m1","m":[[57,1]]},{"fen":"6rk/6pp/8/6N1/8/8/8/6K1 w - - 0 1","title":"Mate terjepit","t":"m1","m":[[30,13]]},{"fen":"r1bqkbnr/1ppp1ppp/p1n5/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR w KQkq - 0 1","title":"Mate gembala","t":"m1","m":[[31,13]]},{"fen":"7k/8/5K2/8/8/8/8/6Q1 w - - 0 1","title":"Menteri dan raja","t":"m1","m":[[62,14]]},{"fen":"k7/8/K7/8/8/8/8/7Q w - - 0 1","title":"Mate menteri di pojok","t":"m1","m":[[63,7],[63,9]]},{"fen":"7k/8/8/8/8/8/R7/1R4K1 w - - 0 1","title":"Tangga benteng","t":"m2","m":[[48,8],[57,9]]},{"fen":"5k2/8/8/8/8/8/R7/1R4K1 w - - 0 1","title":"Tangga benteng: raja di f8","t":"m2","m":[[48,8],[57,9]]},{"fen":"4k3/8/8/8/8/8/R7/1R4K1 w - - 0 1","title":"Tangga benteng: raja di e8","t":"m2","m":[[48,8],[57,9]]},{"fen":"r3k3/8/8/1N6/8/8/8/4K3 w - - 0 1","title":"Garpu kuda","t":"tac","m":[[25,10]]}];
+const LES=[
+{t:'Mate tercepat (Fool Mate)',k:'m',m:'f2f3 e7e5 g2g4 d8h4',n:{0:'Mate tercepat dalam catur: hanya 4 langkah. Putih akan membuka diagonal rajanya sendiri.',2:'Pion f dan g maju melemahkan diagonal e1-h4. Raja Putih kehilangan pelindung.',4:'Menteri ke h4 adalah skakmat! Jangan buka diagonal raja terlalu dini.'}},
+{t:'Mate gembala (Scholar Mate)',k:'m',m:'e2e4 e7e5 f1c4 b8c6 d1h5 g8f6 h5f7',n:{0:'Putih mengincar f7, titik terlemah Hitam karena hanya dijaga raja.',3:'Gajah di c4 menekan f7.',5:'Menteri di h5 menambah tekanan sekaligus menyerang e5.',6:'Nf6 menyerang menteri, tapi lupa menjaga f7.',7:'Qxf7 skakmat! Menteri dilindungi gajah di c4.'}},
+{t:'Mate lorong belakang',k:'m',f:'6k1/5ppp/8/8/8/8/5PPP/4R1K1 w - - 0 1',m:'e1e8',n:{0:'Raja Hitam terkurung pionnya sendiri di baris terakhir.',1:'Re8 skakmat! Raja tak bisa lari ke f8, g7, atau h7. Beri rajamu satu petak napas (luft).'}},
+{t:'Mate terjepit (Smothered Mate)',k:'m',f:'6rk/6pp/8/6N1/8/8/8/6K1 w - - 0 1',m:'g5f7',n:{0:'Raja Hitam dikepung benteng dan pionnya sendiri.',1:'Kuda ke f7 skakmat. Kuda adalah satu-satunya bidak yang serangannya tidak bisa diblok.'}},
+{t:'Gambit Raja',k:'g',m:'e2e4 e7e5 f2f4 e5f4 g1f3 g7g5',n:{0:'Gambit adalah pengorbanan bidak demi inisiatif dan perkembangan cepat.',3:'f4! Putih menawarkan pion f untuk membuka kolom f dan menguasai pusat.',4:'Hitam menerima gambit dengan memakan pion.',5:'Putih mengembangkan kuda sambil menyiapkan serangan.',6:'Hitam menjaga pion ekstra dengan g5, tetapi melemahkan raja sendiri.'}},
+{t:'Gambit Menteri',k:'g',m:'d2d4 d7d5 c2c4 d5c4 g1f3 g8f6 e2e3 e7e6 f1c4 c7c5',n:{0:'Gambit paling populer: pion c ditawarkan untuk menguasai pusat.',3:'c4 menawarkan pion sayap. Ini sebenarnya bukan pengorbanan sungguhan.',4:'Hitam menerima gambit dengan dxc4.',7:'Putih tidak terburu-buru, cukup menyiapkan gajah.',9:'Bxc4: pion kembali dan Putih memimpin perkembangan.'}},
+{t:'Gambit Evans',k:'g',m:'e2e4 e7e5 g1f3 b8c6 f1c4 f8c5 b2b4 c5b4 c2c3 b4a5 d2d4',n:{0:'Gambit klasik yang dimainkan sejak abad ke-19 untuk serangan cepat.',7:'b4!? Putih mengorbankan pion sayap untuk merebut tempo.',9:'c3 menyerang gajah sambil menyiapkan d4.',11:'d4 menggempur pusat. Putih unggul perkembangan.'}},
+{t:'Gambit Dane',k:'g',m:'e2e4 e7e5 d2d4 e5d4 c2c3 d4c3 f1c4 c3b2 c1b2',n:{0:'Putih memberi dua pion demi dua gajah yang menyorot raja Hitam.',3:'d4 membuka pusat.',5:'c3 menawarkan pion kedua.',7:'Bc4 menunjuk titik lemah f7.',9:'Bxb2: dua gajah kini menyorot raja Hitam. Kompensasi besar.'}},
+{t:'Mate Legal',k:'m',m:'e2e4 e7e5 g1f3 d7d6 f1c4 c8g4 b1c3 g7g6 f3e5 g4d1 c4f7 e8e7 c3d5',n:{0:'Jebakan klasik: Putih merelakan menteri demi skakmat dengan tiga bidak ringan.',9:'Kuda memakan e5! Menteri dibiarkan menggantung.',10:'Hitam tergoda memakan menteri.',13:'Kd5 skakmat! Raja aktif lawan bisa dihukum bidak ringan.'}},
+{t:'Mate Arab',k:'m',f:'7k/R7/5N2/8/8/8/8/6K1 w - - 0 1',m:'a7h7',n:{0:'Benteng dan kuda adalah pasangan mematikan di pojok.',1:'Rh7 skakmat! Kuda melindungi benteng dan menutup g8.'}},
+{t:'Mate menteri dan gajah',k:'m',f:'5rk1/5p1p/5QpB/8/8/8/8/6K1 w - - 0 1',m:'f6g7',n:{0:'Gajah di h6 menopang petak g7.',1:'Qg7 skakmat! Lindungi petak di sekitar rajamu.'}},
+{t:'Mate Boden (dua gajah)',k:'m',f:'2kr4/3p4/8/8/5B2/8/8/4KB2 w - - 0 1',m:'f1a6',n:{0:'Dua gajah menyilang bisa mengunci raja.',1:'Ba6 skakmat! Satu gajah memberi skak, yang lain menutup jalan lari.'}},
+{t:'Prinsip pembukaan',k:'o',m:'e2e4 e7e5 g1f3 b8c6 f1c4 f8c5 e1g1 g8f6 d2d3 e8g8',n:{0:'Tiga prinsip: kuasai pusat, kembangkan bidak ringan, amankan raja.',1:'Pion e4 merebut pusat.',3:'Kembangkan kuda sambil menyerang e5.',7:'Rokade: raja aman dan benteng aktif.',10:'Kedua raja aman. Permainan tengah dimulai.'}},
+{t:'Ruy Lopez',k:'o',m:'e2e4 e7e5 g1f3 b8c6 f1b5 a7a6 b5a4 g8f6 e1g1 f8e7',n:{0:'Pembukaan tertua yang masih populer di level atas.',5:'Bb5 menekan kuda penjaga e5.',6:'a6 bertanya kepada gajah: tukar atau mundur?',9:'Putih rokade, tidak takut kehilangan e4 untuk sementara.'}},
+{t:'Italia (Giuoco Piano)',k:'o',m:'e2e4 e7e5 g1f3 b8c6 f1c4 f8c5 c2c3 g8f6 d2d3 d7d6',n:{0:'Pembukaan tenang dan mudah dipahami.',5:'Gajah c4 mengincar f7.',7:'c3 menyiapkan d4 kelak.',10:'Posisi seimbang dengan banyak rencana.'}},
+{t:'Pertahanan Sisilia Najdorf',k:'o',m:'e2e4 c7c5 g1f3 d7d6 d2d4 c5d4 f3d4 g8f6 b1c3 a7a6',n:{0:'Jawaban paling tajam Hitam terhadap e4.',2:'c5 melawan pusat dari samping.',6:'Hitam menukar pion sayap dengan pion pusat.',10:'a6 mencegah bidak Putih masuk ke b5 dan menyiapkan b5.'}},
+{t:'Pertahanan Prancis',k:'o',m:'e2e4 e7e6 d2d4 d7d5 b1c3 g8f6 e4e5 f6d7',n:{0:'Pertahanan kokoh dengan rantai pion.',4:'d5 menantang pusat.',7:'Putih maju dan memperoleh ruang.',8:'Hitam akan menyerang rantai pion lewat c5.'}},
+{t:'Caro-Kann',k:'o',m:'e2e4 c7c6 d2d4 d7d5 b1c3 d5e4 c3e4 c8f5',n:{0:'Mirip Prancis, tetapi gajah c8 tidak terkurung.',4:'c6 menopang d5.',8:'Gajah keluar sebelum pion e6 dimainkan.'}},
+{t:'Sistem London',k:'o',m:'d2d4 d7d5 c1f4 g8f6 e2e3 e7e6 g1f3 f8d6 f4g3 e8g8',n:{0:'Susunan yang sama bisa dipakai melawan banyak jawaban. Cocok untuk pemula.',3:'Gajah keluar dulu sebelum e3.',9:'Bg3 menghindari pertukaran yang merusak struktur.'}},
+{t:'Pertahanan India Raja',k:'o',m:'d2d4 g8f6 c2c4 g7g6 b1c3 f8g7 e2e4 d7d6 g1f3 e8g8',n:{0:'Hitam membiarkan Putih membangun pusat, lalu menyerangnya.',6:'Fianchetto: gajah menyorot diagonal panjang.',10:'Hitam siap memukul pusat dengan e5.'}},
+{t:'Pembukaan Inggris',k:'o',m:'c2c4 e7e5 b1c3 g8f6 g1f3 b8c6 g2g3 d7d5 c4d5 f6d5',n:{0:'c4 menguasai d5 dari samping.',7:'g3 menyiapkan fianchetto.',10:'Posisi seperti Sisilia dengan warna terbalik.'}},
+{t:'Gambit Skotlandia',k:'g',m:'e2e4 e7e5 g1f3 b8c6 d2d4 e5d4 f1c4 g8f6',n:{0:'Putih menunda merebut kembali pion demi perkembangan.',7:'Bc4 alih-alih Nxd4: inilah gambitnya.',8:'Hitam mengembangkan kuda dan menyerang e4.'}},
+{t:'Gambit Smith-Morra',k:'g',m:'e2e4 c7c5 d2d4 c5d4 c2c3 d4c3 b1c3 b8c6 g1f3 d7d6 f1c4',n:{0:'Gambit agresif melawan Sisilia.',5:'c3 menawarkan pion.',11:'Bc4: benteng akan memakai kolom c dan d yang terbuka.'}},
+{t:'Gambit Budapest',k:'g',m:'d2d4 g8f6 c2c4 e7e5 d4e5 f6g4 g1f3 b8c6',n:{0:'Gambit Hitam yang mengejutkan melawan d4.',4:'e5 mengorbankan pion.',6:'Ng4 memburu pion itu kembali.'}},
+{t:'Gambit Stafford',k:'g',m:'e2e4 e7e5 g1f3 g8f6 f3e5 b8c6 e5c6 d7c6 d2d3 f8c5',n:{0:'Penuh jebakan, populer di catur cepat. Secara teori Putih lebih baik bila teliti.',6:'Nc6 mengorbankan pion.',10:'Gajah c5 membidik f2.'}},
+{t:'Garpu kuda',k:'t',f:'r3k3/8/8/1N6/8/8/8/4K3 w - - 0 1',m:'b5c7 e8d7 c7a8',n:{0:'Garpu: satu bidak menyerang dua sasaran sekaligus.',1:'Nc7 skak sambil menyerang benteng.',3:'Benteng di a8 jatuh.'}},
+{t:'Sate (skewer)',k:'t',f:'4k2r/8/8/8/8/8/8/R3K3 w - - 0 1',m:'a1a8 e8e7 a8h8',n:{0:'Sate: bidak bernilai tinggi diserang, bidak di belakangnya jadi korban.',1:'Ra8 skak. Raja harus minggir.',3:'Benteng h8 pun termakan.'}},
+{t:'Paku (pin)',k:'t',f:'4k3/8/2n5/8/8/8/8/4KB2 w - - 0 1',m:'f1b5 e8d8 b5c6',n:{0:'Paku: bidak tidak bisa bergerak karena ada yang lebih berharga di belakangnya.',1:'Bb5 memaku kuda ke raja.',3:'Kuda yang terpaku tidak sempat kabur.'}},
+{t:'Serangan terbuka',k:'t',f:'4k3/3q4/8/8/4N3/8/8/4R1K1 w - - 0 1',m:'e4c5 e8f8 c5d7',n:{0:'Bidak yang pindah membuka serangan dari bidak di belakangnya.',1:'Kuda pindah: benteng memberi skak, kuda bebas mengincar sasaran.',3:'Kuda mengambil bidak di d7.'}},
+{t:'Mate menteri lawan raja',k:'e',f:'k7/8/2K5/8/8/8/8/1Q6 w - - 0 1',m:'b1b5 a8a7 b5b7',n:{0:'Raja dan menteri harus bekerja sama.',3:'Qb7 skakmat, dilindungi raja. Waspadai pat.'}},
+{t:'Mate benteng lawan raja',k:'e',f:'4k3/8/4K3/8/8/8/8/R7 w - - 0 1',m:'a1a8',n:{0:'Saat dua raja berhadapan, skak benteng di baris belakang mematikan.',1:'Ra8 skakmat.'}},
+{t:'Oposisi',k:'e',f:'4k3/8/8/8/4K3/4P3/8/8 w - - 0 1',m:'e4d5 e8d7 e3e4 d7e7 d5e5',n:{0:'Oposisi: raja berhadapan, pihak yang harus melangkah terpaksa mengalah.'}},
+{t:'Promosi pion',k:'e',f:'8/8/8/P7/8/4k3/8/6K1 w - - 0 1',m:'a5a6 e3d4 a6a7 d4c5 a7a8',n:{0:'Aturan kotak: jika raja lawan tak bisa masuk kotak pion, pion akan promosi.',5:'Pion menjadi menteri.'}},
+{t:'Alien Gambit',k:'g',m:'e2e4 c7c6 d2d4 d7d5 b1c3 d5e4 c3e4 g8f6 e4g5 h7h6 g5f7 e8f7',n:{0:'Gambit nekat melawan Caro-Kann: Putih mengorbankan kuda demi menyeret raja Hitam keluar.',9:'Kg5 memancing h6.',10:'h6 mengusir kuda.',11:'Nxf7!? Inilah Alien Gambit.',12:'Raja Hitam kehilangan hak rokade. Berbahaya di catur cepat, tetapi secara teori Hitam unggul bila teliti.'}},
+{t:'Gambit Halloween',k:'g',m:'e2e4 e7e5 g1f3 b8c6 b1c3 g8f6 f3e5 c6e5 d2d4 e5c6 d4d5',n:{0:'Putih mengorbankan kuda demi pusat raksasa. Berisiko, tetapi mengejutkan.',7:'Nxe5!? Pengorbanan kuda.',9:'Pion d maju mengusir kuda.',11:'Pion pusat terus mendesak.'}},
+{t:'Gambit Latvia',k:'g',m:'e2e4 e7e5 g1f3 f7f5 f3e5 d8f6 d2d4 d7d6 e5c4 f5e4',n:{0:'Hitam membalas dengan gambit sangat agresif.',4:'f5!? melemahkan raja demi serangan.',6:'Menteri menyerang kuda.'}},
+{t:'Gambit Gajah',k:'g',m:'e2e4 e7e5 g1f3 d7d5 e4d5 f8d6 d2d4 e5e4 f3e5',n:{0:'Hitam memberi pion demi perkembangan cepat.',4:'d5!? langsung menyerang pusat.'}},
+{t:'Gambit Gading (Englund)',k:'g',m:'d2d4 e7e5 d4e5 b8c6 g1f3 d8e7 c1f4 e7b4 f4d2 b4b2',n:{0:'Gambit Hitam yang penuh jebakan melawan d4.',2:'e5!? menawarkan pion.',8:'Menteri skak dan mengincar b2.',10:'Menteri memakan b2. Putih harus teliti.'}},
+{t:'Gambit Blackmar-Diemer',k:'g',m:'d2d4 d7d5 e2e4 d5e4 b1c3 g8f6 f2f3 e4f3 g1f3',n:{0:'Putih memberi pion demi garis terbuka.',7:'f3 menawarkan pion.',9:'Kuda berkembang dan kolom f terbuka untuk benteng.'}},
+{t:'Gambit Benko',k:'g',m:'d2d4 g8f6 c2c4 c7c5 d4d5 b7b5 c4b5 a7a6 b5a6 c8a6',n:{0:'Hitam memberi pion demi tekanan panjang di sayap menteri.',6:'b5! Gambit Benko.',10:'Kolom a dan b menjadi milik benteng Hitam.'}},
+{t:'Gambit Albin',k:'g',m:'d2d4 d7d5 c2c4 e7e5 d4e5 d5d4 g1f3 b8c6',n:{0:'Balasan berani terhadap Gambit Menteri.',4:'e5!? gambit balik.',6:'Pion d4 menjadi duri di posisi Putih.'}},
+{t:'Gambit Marshall',k:'g',m:'e2e4 e7e5 g1f3 b8c6 f1b5 a7a6 b5a4 g8f6 e1g1 f8e7 f1e1 b7b5 a4b3 e8g8 c2c3 d7d5 e4d5 f6d5 f3e5 c6e5 e1e5 c7c6',n:{0:'Gambit terkenal dalam Ruy Lopez.',16:'d5! Hitam mengorbankan pion demi serangan.',22:'Hitam mendapat inisiatif kuat di sayap raja.'}},
+{t:'Gambit Raja: Muzio',k:'g',m:'e2e4 e7e5 f2f4 e5f4 g1f3 g7g5 f1c4 g5g4 e1g1 g4f3 d1f3',n:{0:'Putih rela memberi kuda demi serangan habis-habisan.',9:'Rokade! Kuda dibiarkan.',11:'Menteri dan benteng menumpuk di kolom f.'}},
+{t:'Gambit Vienna',k:'g',m:'e2e4 e7e5 b1c3 g8f6 f2f4 d7d5 f4e5 f6e4',n:{0:'Gambit Raja versi lebih aman.',5:'f4 menyerang pusat.',6:'d5 adalah jawaban terbaik Hitam.'}},
+{t:'Gambit Sayap (Sisilia)',k:'g',m:'e2e4 c7c5 b2b4 c5b4 a2a3 d7d5',n:{0:'Pion b ditawarkan untuk menguasai pusat.',3:'b4!? mengalihkan pion c.',6:'Hitam membalas di pusat.'}},
+{t:'Gambit Fried Liver',k:'g',m:'e2e4 e7e5 g1f3 b8c6 f1c4 g8f6 f3g5 d7d5 e4d5 f6d5 g5f7 e8f7 d1f3',n:{0:'Pengorbanan kuda paling terkenal bagi pemula.',7:'Ng5 mengincar f7.',11:'Nxf7! Fried Liver Attack.',13:'Menteri skak dan menekan d5.'}},
+{t:'Gambit Traxler',k:'g',m:'e2e4 e7e5 g1f3 b8c6 f1c4 g8f6 f3g5 f8c5 g5f7 c5f2',n:{0:'Hitam mengabaikan ancaman di f7 dan menyerang balik.',8:'Bc5!? Traxler.',10:'Gajah berkorban di f2.'}},
+{t:'Gambit Froom',k:'g',m:'f2f4 e7e5 f4e5 d7d6 e5d6 f8d6 g1f3',n:{0:'Jawaban tajam terhadap Pembukaan Bird.',2:'e5!? menawarkan pion.',6:'Gajah mengincar h2.'}},
+{t:'Jebakan Englund',k:'j',m:'d2d4 e7e5 d4e5 b8c6 g1f3 d8e7 c1f4 e7b4 f4d2 b4b2 d2c3 f8b4 d1d2 b4c3 d2c3 b2c1',n:{0:'Jika Putih keliru menaruh gajah di c3, ia bisa langsung kalah.',11:'Bc3 adalah blunder.',12:'Gajah memaku gajah c3.',16:'Menteri ke c1 skakmat!'}},
+{t:'Jebakan Blackburne Shilling',k:'j',m:'e2e4 e7e5 g1f3 b8c6 f1c4 c6d4 f3e5 d8g5 e5f7 g5g2 h1f1 g2e4 c4e2 d4f3',n:{0:'Jebakan kuda d4 untuk menghukum pemain serakah.',7:'Putih memakan e5?',8:'Menteri menyerang kuda dan g2.',14:'Kuda ke f3 skakmat terjepit!'}},
+{t:'Jebakan Elephant',k:'j',m:'d2d4 d7d5 c2c4 e7e6 b1c3 g8f6 c1g5 b8d7 c4d5 e6d5 c3d5 f6d5 g5d8 f8b4 d1d2 b4d2 e1d2 e8d8',n:{0:'Jebakan di Gambit Menteri: pin ternyata bisa dilanggar.',12:'Hitam berani memakan d5 walau menterinya terpaku.',14:'Bb4 skak! Menteri Putih harus menutup.',16:'Hitam unggul satu bidak ringan.'}},
+{t:'Jebakan Noah Ark',k:'j',m:'e2e4 e7e5 g1f3 b8c6 f1b5 a7a6 b5a4 d7d6 d2d4 b7b5 a4b3 c6d4 f3d4 e5d4 d1d4 c7c5 d4d5 c8e6 d5c6 e6d7 c6d5 c5c4',n:{0:'Gajah putih bisa terkurung pion Hitam.',14:'Qxd4? serakah.',20:'c4 mengurung gajah b3.'}},
+{t:'Jebakan Petrov',k:'j',m:'e2e4 e7e5 g1f3 g8f6 f3e5 f6e4 d1e2 e4f6 e5c6',n:{0:'Hitam meniru langkah Putih terlalu cepat.',6:'Nxe4? seharusnya d6 dulu.',9:'Nc6 serangan terbuka: skak sekaligus mengancam menteri.'}},
+{t:'Jebakan Siberia',k:'j',m:'e2e4 c7c5 d2d4 c5d4 c2c3 d4c3 b1c3 b8c6 g1f3 e7e6 f1c4 d8c7 e1g1 g8f6 d1e2 f6g4 h2h3 c6d4',n:{0:'Jebakan di Smith-Morra.',16:'Ng4 mengincar h2.',17:'h3? terlihat wajar.',18:'Nd4! Menteri h2 terancam dan menteri Putih diserang.'}},
+{t:'Skotlandia',k:'o',m:'e2e4 e7e5 g1f3 b8c6 d2d4 e5d4 f3d4 g8f6 d4c6 b7c6 e4e5',n:{0:'Membuka pusat lebih awal.',5:'d4 langsung menantang e5.'}},
+{t:'Empat Kuda',k:'o',m:'e2e4 e7e5 g1f3 b8c6 b1c3 g8f6 f1b5 f8b4 e1g1 e8g8 d2d3 d7d6',n:{0:'Simetris dan aman untuk pemula.',6:'Keempat kuda sudah keluar.'}},
+{t:'Vienna',k:'o',m:'e2e4 e7e5 b1c3 g8f6 f1c4 b8c6 d2d3 f8c5',n:{0:'Kuda c3 menjaga e4 dan menyimpan opsi f4.'}},
+{t:'Pertahanan Petrov',k:'o',m:'e2e4 e7e5 g1f3 g8f6 f3e5 d7d6 e5f3 f6e4 d2d4 d6d5',n:{0:'Hitam menyerang balik e4, bukan mempertahankan e5.',6:'d6 dulu, baru makan e4.'}},
+{t:'Pertahanan Philidor',k:'o',m:'e2e4 e7e5 g1f3 d7d6 d2d4 g8f6 b1c3 b8d7',n:{0:'Kokoh tetapi agak sempit.'}},
+{t:'Sisilia Naga',k:'o',m:'e2e4 c7c5 g1f3 d7d6 d2d4 c5d4 f3d4 g8f6 b1c3 g7g6 c1e3 f8g7 f2f3 e8g8',n:{0:'Gajah g7 menjadi naga di diagonal panjang.',10:'g6 menyiapkan fianchetto.'}},
+{t:'Skandinavia',k:'o',m:'e2e4 d7d5 e4d5 d8d5 b1c3 d5a5 d2d4 g8f6 g1f3 c7c6',n:{0:'Hitam langsung menantang e4.',4:'Menteri keluar awal, lalu mundur ke a5.'}},
+{t:'Pertahanan Alekhine',k:'o',m:'e2e4 g8f6 e4e5 f6d5 d2d4 d7d6 g1f3',n:{0:'Kuda memancing pion Putih maju agar bisa diserang.'}},
+{t:'Pertahanan Pirc',k:'o',m:'e2e4 d7d6 d2d4 g8f6 b1c3 g7g6 g1f3 f8g7',n:{0:'Hitam menyerang pusat belakangan.'}},
+{t:'Nimzo-India',k:'o',m:'d2d4 g8f6 c2c4 e7e6 b1c3 f8b4 e2e3 e8g8',n:{0:'Gajah memaku kuda untuk mengontrol e4.'}},
+{t:'Grunfeld',k:'o',m:'d2d4 g8f6 c2c4 g7g6 b1c3 d7d5 c4d5 f6d5 e2e4 d5c3 b2c3 f8g7',n:{0:'Hitam memberi pusat lalu menggempurnya.'}},
+{t:'Pertahanan Slav',k:'o',m:'d2d4 d7d5 c2c4 c7c6 g1f3 g8f6 b1c3 d5c4 a2a4 c8f5',n:{0:'Menopang d5 tanpa mengurung gajah c8.'}},
+{t:'Pertahanan Belanda',k:'o',m:'d2d4 f7f5 g2g3 g8f6 f1g2 e7e6 g1f3 f8e7',n:{0:'f5 mengendalikan e4.'}},
+{t:'Catalan',k:'o',m:'d2d4 g8f6 c2c4 e7e6 g2g3 d7d5 f1g2 f8e7 g1f3 e8g8',n:{0:'Gambit Menteri bertemu fianchetto.'}},
+{t:'Reti',k:'o',m:'g1f3 d7d5 c2c4 e7e6 g2g3 g8f6 f1g2 f8e7',n:{0:'Menguasai pusat dari jauh.'}},
+{t:'Pembukaan Bird',k:'o',m:'f2f4 d7d5 g1f3 g8f6 e2e3 g7g6',n:{0:'f4 merebut kendali e5.'}},
+{t:'Serangan India Raja',k:'o',m:'g1f3 d7d5 g2g3 g8f6 f1g2 e7e6 e1g1 f8e7 d2d3 e8g8 b1d2 c7c5 e2e4',n:{0:'Susunan fleksibel dengan rencana serangan di sayap raja.'}}
+];
+
+const CO={bima:{n:'Coach Bima',a:'🧑‍🏫',d:'Komentator heboh: energik, penuh semangat, dan suka drama di setiap langkah.',q:'Ayo, tunjukkan langkah terbaikmu!'},arkan:{n:'Master Arkan',a:'🧙',d:'Ahli strategi: tenang, sabar, dan selalu berpikir jangka panjang.',q:'Catur adalah soal kesabaran dan rencana.'}};
+const TX={bima:{bk:['Langkah buku! Pembukaanmu rapi.'],tr:['Wih, menarik! Berani juga langkahmu!','Langkah nekat nih, seru ditonton!'],br:['BRILIAN! Kamu korbankan bidak dan posisimu tetap hebat!','WOW! Langkah level komentator, brilian banget!'],gr:['Hebat! Cuma ini langkah yang menyelamatkanmu!','Mantap! Langkah satu-satunya, dan kamu nemu!'],be:['Terbaik! Persis pilihan mesin!','Bersih! Langkah terbaik, lanjutkan!'],go:['Bagus, solid! Lanjut!','Oke banget, posisi tetap aman.'],in:['Hmm, kurang akurat. Masih ada yang lebih baik.','Agak melenceng, tapi tenang, belum fatal.'],mi:['Aduh, kesalahan! Hati-hati ya.','Waduh, posisimu memburuk!'],bl:['BLUNDER! Aduh, itu fatal!','Nooo, blunder besar! Tarik napas dulu.'],h:'Coba %s! Percaya deh.',w:'Belum tepat! Coba lagi, kamu pasti bisa.',s:'Mantap! Teka-teki beres!'},
+arkan:{bk:['Sesuai teori pembukaan.'],tr:['Langkah yang menarik. Pastikan hitunganmu lengkap.','Spekulatif, tetapi ada ide taktis di baliknya.'],br:['Pengorbanan yang indah. Kompensasinya melebihi materialnya.','Langkah brilian: kamu melihat jauh melampaui bidak.'],gr:['Langkah tunggal yang tepat. Ketelitian yang bagus.','Hanya ini jalan keluarnya, dan kamu menemukannya.'],be:['Langkah paling akurat. Pertahankan ritmenya.','Tepat. Kerja bidakmu harmonis.'],go:['Langkah yang sehat dan masuk akal.','Cukup baik. Posisi tetap seimbang.'],in:['Sedikit kurang presisi. Cari langkah yang memperbaiki bidak terlemahmu.','Ada opsi lebih baik; perhatikan keamanan raja dan pusat.'],mi:['Kesalahan. Periksa ancaman lawan sebelum melangkah.','Itu melemahkan posisimu. Hitung lebih dalam lain kali.'],bl:['Blunder. Tenang, evaluasi apa yang terlewat.','Kehilangan besar. Setiap partai mengajarkan sesuatu.'],h:'Pertimbangkan %s; itu memperbaiki posisimu.',w:'Belum tepat. Cari langkah yang memaksa.',s:'Benar. Polanya sudah kamu kuasai.'}};
+for(const c in TX){const t=TX[c];t.be=t.be||['Langkah terbaik!'];t.go=t.go||['Langkah yang baik.'];t.ex=['Sangat baik!'];t.ms=['Ada peluang bagus yang terlewat.']}
+const pk=a=>a[Math.random()*a.length|0];
+function say(t){const c=CO[ST.coach];if(!c||!t)return;$('cb').innerHTML='<span class="ca">'+c.a+'</span><div><b>'+c.n+'</b><br>'+t+'</div>'}
+const FEN=f=>{const[p,w,c,e]=f.split(' ');const b=[];for(const ch of p.replace(/\//g,''))/\d/.test(ch)?b.push(...Array(+ch).fill('')):b.push(ch);return{b,c:c==='-'?'':c,ep:e==='-'||!e?-1:'abcdefgh'.indexOf(e[0])+(8-+e[1])*8,w:w==='w',h:0}};
+function setup(P0){tk++;vs=false;hw=true;BOT=CFG.bot;base=0;inc=0;tm=[0,0];P=P0;M=[];CK=P0.map(()=>[0,0]);sel=-1;res=null;pend=null;ovx=false;HT=null;lt=Date.now()}
+const rng=a=>()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+const isMate=X=>inC(X,X.w)&&!all(X).length;
+function forces2(X,m){const n=mk(X,m),r=all(n);if(!r.length)return inC(n,n.w);
+  return r.every(y=>{const o=mk(n,y);return all(o).some(x=>isMate(mk(o,x)))})}
+function rpos(R,t){
+  const b=Array(64).fill(''),int=n=>R()*n|0,any=a=>a[int(a.length)];
+  const put=(p,f)=>{for(let k=0;k<40;k++){const s=f?f():int(64);if(s<0||s>63||b[s]||(p.toLowerCase()==='p'&&(s<8||s>55)))continue;b[s]=p;return s}return -1};
+  const bk=put('k',()=>R()<.8?int(8)+(R()<.7?0:8):int(64));
+  const near=d=>()=>{const r=(bk>>3)+int(2*d+1)-d,c=(bk&7)+int(2*d+1)-d;return r<0||r>7||c<0||c>7?-1:r*8+c};
+  put('K',t==='m2'?near(3):null);
+  if(t==='tac'){put('N');put(R()<.6?'q':'r');if(R()<.5)put('r');for(let i=int(3);i--;)put('p',near(2));for(let i=int(3);i--;)put('P')}
+  else if(t==='m1'){put(any('QQRR'));put(any('QRBN'));if(R()<.4)put(any('BNP'));for(let i=1+int(3);i--;)put('p',near(2));if(R()<.6)put(any('rbn'))}
+  else{put(any('QR'));put(any('RBN'));for(let i=int(3);i--;)put('p',near(2))}
+  const X={b,c:'',ep:-1,w:true,h:0};
+  return b.includes('K')&&!inC(X,true)&&!att(b,bk,true)?X:null}
+function sols(X,t){
+  const ms=all(X),mates=ms.filter(m=>isMate(mk(X,m)));
+  if(t==='m1')return mates.length===1?mates:null;
+  if(mates.length)return null;
+  if(t==='m2'){const o=[];for(const m of ms){if(forces2(X,m)){o.push(m);if(o.length>1)return null}}return o.length?o:null}
+  if(ms.some(m=>'qr'.includes(X.b[m.t]||'-')))return null;
+  const o=ms.filter(m=>{if(X.b[m.f]!=='N')return false;const n=mk(X,m);if(!inC(n,false))return false;
+    const r=all(n);return r.length&&r.every(y=>{if(y.t===m.t)return false;const z=mk(n,y);return all(z).some(x=>x.f===m.t&&'qr'.includes(z.b[x.t]||'-'))})});
+  return o.length?o:null}
+const toFEN=X=>{let f='';for(let r=0;r<8;r++){let e=0;for(let c=0;c<8;c++){const p=X.b[r*8+c];if(p){f+=(e||'')+p;e=0}else e++}f+=(e||'')+(r<7?'/':'')}return f+' w - - 0 1'};
+const GT={m1:'Skakmat kilat',m2:'Dua langkah maut',tac:'Garpu kuda'},GC={};
+function puzzle(i){
+  if(PUZ[i])return PUZ[i];if(GC[i])return GC[i];
+  const t=['m1','tac','m2'][i%3],R=rng(i*7919+17);
+  for(;;){const X=rpos(R,t);if(!X)continue;const s=sols(X,t);if(s)return GC[i]={fen:toFEN(X),title:GT[t],t,m:s.map(m=>[m.f,m.t])}}}
+function pzStart(i){LS=null;const p=puzzle(i);setup([FEN(p.fen)]);PZ={i,p,st:0};fl=!P[0].w;upd();
+  say('Temukan '+({m1:'skakmat dalam 1 langkah',m2:'skakmat dalam 2 langkah',tac:'langkah yang memenangkan bidak'})[p.t]+'!');go2('main')}
+function pzCheck(m){
+  if(!PZ||PZ.auto)return true;if(PZ.lock)return false;
+  const p=PZ.p,n=mk(S,m),mt=!all(n).length&&inC(n,n.w),sol=p.m.some(x=>x[0]===m.f&&x[1]===m.t);
+  const ok=p.t==='m1'?mt:p.t==='m2'?(PZ.st?mt:forces2(S,m)):sol;
+  if(!ok){toast('Belum tepat','#ca3431');snd('bl');say(TX[ST.coach]&&TX[ST.coach].w);HT=null;draw()}
+  return ok}
+function pzNext(){
+  if(PZ.auto){PZ.st=1;PZ.lock=false;say('Sekarang temukan skakmatnya!');return}
+  if(PZ.p.t==='m2'&&!PZ.st){PZ.lock=true;setTimeout(()=>{PZ.auto=true;play(LM[Math.random()*LM.length|0]);PZ.auto=false},550);return}
+  ST.solved=[...new Set([...ST.solved,PZ.i])];apply();res='Teka-teki selesai!';ovx=false;draw();snd('br');confetti();say(TX[ST.coach]&&TX[ST.coach].s);puz()}
+function hint(){
+  if(res||vi!==P.length-1||LS)return;let m;
+  if(PZ)m=PZ.p.t==='m1'||PZ.st?LM.find(x=>{const n=mk(S,x);return !all(n).length&&inC(n,n.w)}):{f:PZ.p.m[0][0],t:PZ.p.m[0][1]};
+  else{cheat=true;m=think(S,4,1500,0,true)}
+  if(!m)return;HT=[m.f,m.t];draw();say(TX[ST.coach]&&TX[ST.coach].h.replace('%s',nm(m.f)+'-'+nm(m.t)))}
+$('ht').onclick=hint;
+const note=i=>{let t='';for(const k in LS.n)if(+k<=i)t=LS.n[k];return t};
+function lessonStart(i){
+  PZ=null;const l=LES[i];let X=l.f?FEN(l.f):start();const Ps=[X],Ms=[];
+  for(const t of l.m.split(' ')){const a='abcdefgh'.indexOf(t[0])+(8-+t[1])*8,b='abcdefgh'.indexOf(t[2])+(8-+t[3])*8,m=all(X).find(x=>x.f===a&&x.t===b);Ms.push({f:a,t:b,s:san(X,m)});X=mk(X,m);Ps.push(X)}
+  setup(Ps);M=Ms;LS={i,t:l.t,n:l.n};fl=false;upd();ovx=true;vi=0;draw();say(note(0));go2('main')}
+const bp=r=>({d:r<900?1:r<1700?2:r<2400?3:4,nz:Math.max(2,(2100-r)/10),rp:Math.max(0,(950-r)/1400)});
+const XB=[['Elf Pembuat Mainan','🧝',400],['Manusia Salju','⛄',900],['Rusa Kutub','🦌',1300],['Sinterklas Gambit','🎅',1800],['Peri Salju','❄️',2300],['Raja Es Kutub','🥶',2800]].map(([n,a,r],i)=>({i:'x'+i,x:1,n,a,r,...bp(r)}));
+function xmInit(){
+  const dd=Math.ceil((new Date(2026,11,25)-new Date())/864e5);
+  $('xd').textContent=(dd>0?'Natal tinggal '+dd+' hari! ':dd===0?'Selamat Natal! ':'')+'Kalahkan 6 bot spesial untuk mengumpulkan lencana ('+ST.xm.length+'/6). Event berlangsung sampai 1 Januari 2027.';
+  $('xb').innerHTML=XB.map(b=>'<button data-x="'+b.i+'"><span class="ba" style="--h:'+(120-b.r/3000*120|0)+'">'+b.a+'</span><b>'+b.n+'</b><small>Rating '+b.r+(ST.xm.includes(b.i)?' ✓':'')+'</small></button>').join('')}
+function xmCheck(){if(res&&vs&&BOT.x&&!PZ&&res.includes((hw?'Putih':'Hitam')+' menang')&&!ST.xm.includes(BOT.i)){ST.xm.push(BOT.i);apply();xmInit();toast('Lencana Natal '+ST.xm.length+'/6','#c0392b');say('Lencana Natal didapat dari '+BOT.n+'!')}}
+$('xb').onclick=e=>{const b=e.target.closest('button');if(b)startGame({vs:true,bot:XB.find(x=>x.i===b.dataset.x)})};
+(function(){const x=$('xm');for(let i=0;i<22;i++){const e=document.createElement('span');e.className='sn';e.textContent='❄';e.style.cssText='left:'+Math.random()*100+'%;font-size:'+(10+Math.random()*14)+'px;animation-duration:'+(5+Math.random()*6)+'s;animation-delay:-'+Math.random()*8+'s';x.append(e)}})();
+const TY={m1:'Skakmat dalam 1',m2:'Skakmat dalam 2',tac:'Taktik: menangkan bidak'};
+let shown=12;
+function puz(){$('pg').textContent='Teka-teki tidak terbatas. Sudah kamu selesaikan: '+ST.solved.length+'.';
+  let h='';for(let i=0;i<shown;i++){const t=i<PUZ.length?PUZ[i].t:['m1','tac','m2'][i%3],n=i<PUZ.length?PUZ[i].title:GT[t];
+    h+='<button data-i="'+i+'"><b>'+(i+1)+'. '+n+'</b><small>'+TY[t]+(ST.solved.includes(i)?' <span class="ok">✓ selesai</span>':'')+'</small></button>'}
+  $('pz').innerHTML=h}
+$('pm').onclick=()=>{shown+=12;puz()};
+$('pr').onclick=()=>{let i=0;while(ST.solved.includes(i))i++;pzStart(i)};
+$('pz').onclick=e=>{const b=e.target.closest('button');if(b)pzStart(+b.dataset.i)};
+function learn(){const g=k=>LES.map((l,i)=>l.k===k?'<button data-i="'+i+'"><b>'+l.t+'</b><small>'+l.n[0]+'</small></button>':'').join('');
+  $('ln').innerHTML=[['o','Pembukaan'],['g','Gambit'],['j','Jebakan pembukaan'],['t','Taktik'],['m','Skakmat'],['e','Akhir permainan']].map(([k,t])=>'<h3 style="margin-top:18px">'+t+'</h3><div class="pz">'+g(k)+'</div>').join('')}
+$('lq').oninput=()=>{const q=$('lq').value.toLowerCase();document.querySelectorAll('#ln button').forEach(b=>b.hidden=!b.textContent.toLowerCase().includes(q));document.querySelectorAll('#ln .pz').forEach(d=>d.previousElementSibling.hidden=!d.querySelector('button:not([hidden])'))};
+$('ln').onclick=e=>{const b=e.target.closest('button');if(b)lessonStart(+b.dataset.i)};
+function coachList(){$('cl').innerHTML=Object.keys(CO).map(k=>'<div class="card"><div class="ca" style="font-size:44px">'+CO[k].a+'</div><h3>'+CO[k].n+'</h3><p>'+CO[k].d+'</p><p style="margin:8px 0"><i>“'+CO[k].q+'”</i></p><button data-c="'+k+'"'+(ST.coach===k?' class="pr"':'')+'>'+(ST.coach===k?'Pelatih aktif':'Pilih')+'</button></div>').join('')+'<div class="card"><h3>Tanpa pelatih</h3><p>Matikan komentar dan balasan pelatih.</p><button data-c="off" style="margin-top:8px">'+(ST.coach==='off'?'Aktif':'Pilih')+'</button></div>'}
+$('cl').onclick=e=>{const b=e.target.closest('[data-c]');if(b){ST.coach=b.dataset.c;apply();coachList();sets();say(CO[ST.coach]&&CO[ST.coach].q)}};
+const BK={};
+['e2e4 e7e5 g1f3 b8c6 f1b5 a7a6 b5a4 g8f6 e1g1 f8e7 f1e1 b7b5 a4b3 d7d6','e2e4 e7e5 g1f3 b8c6 f1c4 f8c5 c2c3 g8f6 d2d3 d7d6','e2e4 e7e5 g1f3 b8c6 f1c4 g8f6 d2d3 f8e7','e2e4 e7e5 g1f3 b8c6 d2d4 e5d4 f3d4 g8f6','e2e4 e7e5 g1f3 g8f6 f3e5 d7d6 e5f3 f6e4','e2e4 c7c5 g1f3 d7d6 d2d4 c5d4 f3d4 g8f6 b1c3 a7a6','e2e4 c7c5 g1f3 b8c6 d2d4 c5d4 f3d4 g8f6 b1c3 e7e5','e2e4 c7c5 g1f3 e7e6 d2d4 c5d4 f3d4 a7a6','e2e4 e7e6 d2d4 d7d5 b1c3 g8f6 c1g5 f8e7','e2e4 c7c6 d2d4 d7d5 b1c3 d5e4 c3e4 c8f5','e2e4 d7d5 e4d5 d8d5 b1c3 d5a5','e2e4 e7e5 f2f4 e5f4 g1f3 g7g5','d2d4 d7d5 c2c4 e7e6 b1c3 g8f6 c1g5 f8e7','d2d4 d7d5 c2c4 d5c4 g1f3 g8f6 e2e3 e7e6 f1c4 c7c5','d2d4 d7d5 c2c4 c7c6 g1f3 g8f6 b1c3 d5c4','d2d4 g8f6 c2c4 g7g6 b1c3 f8g7 e2e4 d7d6 g1f3 e8g8','d2d4 g8f6 c2c4 e7e6 b1c3 f8b4','d2d4 d7d5 c1f4 g8f6 e2e3 c7c5','c2c4 e7e5 b1c3 g8f6','g1f3 d7d5 g2g3 g8f6 f1g2'].forEach(l=>{let X=start();for(const t of l.split(' ')){const a='abcdefgh'.indexOf(t[0])+(8-t[1])*8,b='abcdefgh'.indexOf(t[2])+(8-t[3])*8,m=all(X).find(x=>x.f===a&&x.t===b);if(!m)break;(BK[key(X)]=BK[key(X)]||new Set).add(a*64+b);X=mk(X,m)}});
+const PB={p:100,n:320,b:330,r:500,q:900,k:0};
+function ev2(b){let a=0,np=0,bw=0,bb=0;const pw=Array(8).fill(0),pd=Array(8).fill(0);
+  b.forEach((x,s)=>{if(x==='P')pw[s&7]++;else if(x==='p')pd[s&7]++;else if(x)np+=PB[x.toLowerCase()]});
+  const end=np<2600;
+  b.forEach((x,s)=>{if(!x)return;const t=x.toLowerCase(),w=x<'a',r=s>>3,c=s&7,cd=Math.abs(r-3.5)+Math.abs(c-3.5),rk=w?7-r:r,me=w?pw:pd;let v=PB[t];
+    if(t==='p'){v+=rk*(end?14:5)+(c===3||c===4?rk*4:0);if(me[c]>1)v-=15;if(!me[c-1]&&!me[c+1])v-=12}
+    else if(t==='n')v+=(3-cd)*9;else if(t==='b'){v+=(4-cd)*5;w?bw++:bb++}
+    else if(t==='r'){if(!me[c])v+=(w?pd:pw)[c]?12:25;if(rk===6)v+=20}
+    else if(t==='q')v+=(3-cd)*2;else v+=end?(3-cd)*12:-rk*20+(c<3||c>5?25:0);
+    if((t==='n'||t==='b')&&!rk)v-=15;a+=w?v:-v});
+  return a+(bw>1?30:0)-(bb>1?30:0)}
+const pseudo=X=>{const o=[];X.b.forEach((p,s)=>{if(p&&(p<'a')===X.w)o.push(...gen(X,s))});return o};
+const mo=(X,ms,h)=>ms.map(m=>{const v=X.b[m.t];return[(m.f*64+m.t===h?1e6:0)+(v?1000+PB[v.toLowerCase()]*10-PB[X.b[m.f].toLowerCase()]/10:0),m]}).sort((a,b)=>b[0]-a[0]).map(a=>a[1]);
+let HM,nd,dl;
+function qs(X,a,b,n){const st=(X.w?1:-1)*ev2(X.b);if(st>=b||!n)return st;if(st>a)a=st;
+  for(const m of mo(X,pseudo(X).filter(m=>X.b[m.t]))){const Y=mk(X,m);if(inC(Y,X.w))continue;const s=-qs(Y,-b,-a,n-1);if(s>=b)return s;if(s>a)a=s}return a}
+function sr(X,d,a,b,ply,q){
+  if(!(++nd&511)&&Date.now()>dl)throw 0;
+  const ic=inC(X,X.w);if(ic&&ply<6)d++;
+  if(d<=0)return q?qs(X,a,b,4):(X.w?1:-1)*ev2(X.b);
+  if(X.h>=100)return 0;
+  const k=key(X);let n=0;
+  for(const m of mo(X,pseudo(X),HM.get(k))){const Y=mk(X,m);if(inC(Y,X.w))continue;n++;const s=-sr(Y,d-1,-b,-a,ply+1,q);if(s>a){a=s;HM.set(k,m.f*64+m.t)}if(a>=b)break}
+  return n?a:ic?-1e5+ply:0}
+function think(X,maxD,ms,nz,q){
+  HM=new Map;nd=0;const t0=Date.now();
+  let list=all(X).map(m=>({m,r:Math.random()*nz})),best=list[0].m;
+  for(let d=1;d<=maxD;d++){dl=d>1?t0+ms:Infinity;let al=-1e9;const sc=[];
+    try{for(const e of list){const Y=mk(X,e.m),k=key(Y);let s=P.filter(x=>key(x)===k).length>=2?0:-sr(Y,d-1,-1e9,nz?1e9:-al,1,q);if(s>al)al=s;else if(!nz)s=al-1;sc.push({m:e.m,r:e.r,s:s+e.r})}}catch(e){break}
+    list=sc.sort((a,b)=>b.s-a.s);best=list[0].m;if(al>9e4)break}
+  return best}
+ST.users=ST.users||{};
+const SB='https://qiarrjkvdpkdjvdeoyyc.supabase.co/rest/v1/rpc/',SK='sb_publishable_Kb4liuBfyYcKoY4MILYCOw_Os22uFmw';
+let ON=null,onMsg='menghubungkan…';
+const rpc=async(f,d)=>{const r=await fetch(SB+f,{method:'POST',headers:{apikey:SK,'Content-Type':'application/json'},body:JSON.stringify(d||{})});if(!r.ok)throw 0;return r.json()};
+const esc=t=>String(t).replace(/[<>&"']/g,c=>'&#'+c.charCodeAt(0)+';');
+async function sync(){
+  try{const n=ST.user,u=ST.users[n];let msg='online';
+    if(u){if(!u.tok){u.tok=Array.from(crypto.getRandomValues(new Uint8Array(16)),x=>x.toString(16).padStart(2,'0')).join('');apply()}
+      if(!await rpc('vc_save',{p_name:n,p_token:u.tok,p_elo:u.elo|0,p_sec:u.sec|0,p_wins:u.wins|0}))msg='nama sudah dipakai, daftar dengan nama lain'}
+    ON=(await rpc('vc_top')).map(x=>[x.name,x]);onMsg=msg}
+  catch(e){onMsg='offline (peringkat perangkat ini)'}
+  ranks()}
+let rec=false,cheat=false,pt=Date.now(),tc=0;
+const dur=s=>(s/3600|0)+'j '+((s/60|0)%60)+'m';
+function ranks(){const u=ST.users[ST.user],a=ON?ON.slice():Object.entries(ST.users);
+  $('me').textContent=u?'Masuk sebagai '+ST.user+' · Elo '+u.elo+' · '+u.wins+' kemenangan':'Daftar dulu untuk mulai bermain.';$('me').textContent+=' · '+onMsg;
+  $('lb').innerHTML=[['🏆 Elo tertinggi',x=>x.elo,x=>x.elo],['⏱️ Paling lama bermain',x=>x.sec,x=>dur(x.sec)],['🤖 Paling banyak mengalahkan bot',x=>x.wins,x=>x.wins+' menang']].map(([t,k,f])=>'<div class="card"><h3>'+t+'</h3>'+(a.sort((p,q)=>k(q[1])-k(p[1])).slice(0,10).map(([n,x],i)=>'<div class="row"><span>'+(i+1)+'. '+esc(n)+'</span><b>'+f(x)+'</b></div>').join('')||'<p>Belum ada pemain.</p>')+'</div>').join('')}
+$('reg').onclick=()=>{const n=$('uname').value.replace(/[<>&"']/g,'').trim().slice(0,20);if(!n)return;ST.users[n]=ST.users[n]||{elo:1200,sec:0,wins:0};ST.user=n;$('uname').value='';apply();ranks();draw();sync()};
+$('uname').onkeydown=e=>{if(e.key==='Enter')$('reg').click()};
+setInterval(()=>{const n=Date.now(),dt=Math.min((n-pt)/1000,5),u=ST.users[ST.user];pt=n;
+  if(!u||PZ||LS||!M.length)return;
+  if(!res&&!document.hidden&&!$('v-game').hidden){u.sec+=dt;if(++tc%25===0)apply()}
+  if(res&&vs&&!rec){rec=true;
+    if(cheat)toast('Tanpa Elo (pakai petunjuk/batalkan)','#6d6a64');
+    else{const win=res.includes((hw?'Putih':'Hitam')+' menang'),s=win?1:/^Remis/.test(res)?.5:0,d=Math.round(40*(s-1/(1+10**((BOT.r-u.elo)/400))));u.elo=Math.max(100,u.elo+d);if(win)u.wins++;setTimeout(sync,500);toast('Elo '+(d<0?'':'+')+d+' → '+u.elo,'#5f8f2f')}
+    apply();ranks()}},200);
+addEventListener('hashchange',ranks);ranks();
+xmInit();puz();learn();coachList();
+apply();sets();bots();route();
+fresh();
+sync();setInterval(sync,60000);
+</script>
+</body>
+</html>

@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>InsaneArcade</title>
+<meta name="claude:search" content="InsaneArcade adalah halaman utama arcade bergaya neon retro. Pengunjung bisa mencari game, menyaring genre, memilih game acak, dan membaca halaman Tentang. Dibuat oleh TwoBradarDev.">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600&family=Press+Start+2P&family=Tilt+Neon&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#14092e;--panel:#221247;--line:#4a2d85;--text:#f5efff;--mute:#b7a6dc;--pink:#ff3d9a;--cyan:#38e8ff;--gold:#ffd23f;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--text);font:16px/1.6 Figtree,system-ui,sans-serif;overflow-x:hidden}
+.wrap{max-width:1060px;margin:auto;padding:0 20px}
+a{color:inherit}
+header{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;padding-top:18px;padding-bottom:18px}
+.pix,.logo,nav,button,.play{font-family:'Press Start 2P',monospace}
+.logo{font-size:.75rem;text-decoration:none;color:var(--gold)}
+nav a{font-size:.65rem;text-decoration:none;margin-left:18px;color:var(--mute)}
+nav a[aria-current]{color:var(--cyan)}
+.hero{position:relative;text-align:center;padding:56px 0 130px;overflow:hidden;background:radial-gradient(circle at 50% 100%,#ff3d9a66,transparent 60%)}
+.floor{position:absolute;left:-50%;right:-50%;bottom:0;height:130px;transform:perspective(220px) rotateX(58deg);transform-origin:bottom;background:linear-gradient(var(--cyan) 2px,transparent 2px) 0 0/100% 32px,linear-gradient(90deg,var(--cyan) 2px,transparent 2px) 50% 0/60px 100%;animation:jalan 1.2s linear infinite;mask:linear-gradient(transparent,#000)}
+@keyframes jalan{to{background-position:0 32px,50% 0}}
+h1{position:relative;font:400 clamp(3rem,13vw,8rem)/1 'Tilt Neon',system-ui,sans-serif;text-shadow:0 0 6px #fff,0 0 20px var(--pink),0 0 50px var(--pink);animation:nyala 1.4s}
+h1 span{display:inline-block;padding:0 .12em}
+@keyframes nyala{0%,20%,30%{opacity:.25}25%,40%,100%{opacity:1}}
+.hero p{position:relative;color:var(--mute);margin:14px auto 28px;max-width:44ch;padding:0 20px}
+button{cursor:pointer;font-size:.65rem;border:2px solid var(--line);background:var(--panel);color:var(--text);padding:12px 14px;border-radius:8px}
+#acak{position:relative;background:var(--gold);border-color:var(--gold);color:#2a1400;box-shadow:0 6px 0 #a06f00;font-size:.75rem;padding:16px 24px}
+#acak:active{transform:translateY(5px);box-shadow:0 1px 0 #a06f00}
+.tools{display:flex;flex-wrap:wrap;gap:10px;margin:36px 0 28px}
+input{flex:1 1 240px;font:inherit;background:var(--panel);color:var(--text);border:2px solid var(--line);border-radius:8px;padding:10px 16px}
+#filters{display:flex;flex-wrap:wrap;gap:10px}
+button[aria-pressed=true]{border-color:var(--cyan);color:var(--cyan);box-shadow:0 0 14px #38e8ff88}
+:focus-visible{outline:3px solid var(--cyan);outline-offset:3px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:32px;padding-bottom:56px}
+article{--c:var(--pink);background:var(--panel);border:3px solid var(--c);border-radius:28px 28px 10px 10px;overflow:hidden;display:flex;flex-direction:column;transition:transform .2s,box-shadow .2s}
+article:nth-child(even){--c:var(--cyan)}
+article:hover,article:focus-within{transform:translateY(-8px);box-shadow:0 0 30px var(--c)}
+h2{font:.8rem/1.5 'Press Start 2P',monospace;text-align:center;padding:18px 10px;background:var(--c);color:#14092e;overflow-wrap:anywhere}
+.art{height:170px;margin:14px;border-radius:18px;border:8px solid #0a0418;position:relative;overflow:hidden}
+.art::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(transparent 0 3px,#0006 3px 4px);box-shadow:inset 0 0 40px #000a}
+.balap{background:linear-gradient(105deg,transparent 46%,var(--gold) 46% 49%,transparent 49% 56%,var(--gold) 56% 59%,transparent 59%),linear-gradient(#ff5fa2,#4a1d6b)}
+.balok{background:radial-gradient(circle at 75% 28%,#fff6c9 0 18px,transparent 19px),conic-gradient(from 135deg at 50% 0,#1f7a63 90deg,transparent 0) 0 100%/130px 90px repeat-x,linear-gradient(#3b2a8c,#ff8fb8)}
+.catur{background:conic-gradient(#38e8ff 25%,#1d3b72 0 50%,#38e8ff 0 75%,#1d3b72 0) 0 0/76px 76px}
+.masak{background:radial-gradient(circle,#ffd23f 0 20px,#fff8e8 21px 46px,#2b2b3a 47px 62px,transparent 63px),linear-gradient(#ff7a45,#a8244f)}
+.body{padding:0 18px 20px;display:flex;flex-direction:column;gap:10px;flex:1;text-align:center}
+.genre{color:var(--gold);font-weight:600}
+.body p{color:var(--mute);flex:1}
+.play{display:block;text-decoration:none;font-size:.7rem;padding:14px;border-radius:8px;background:var(--c);color:#14092e}
+#empty{color:var(--mute);padding-bottom:60px;text-align:center}
+#about{padding-top:30px;padding-bottom:80px;text-align:center}
+#about h1{font-size:clamp(3rem,10vw,5rem);margin-bottom:24px}
+#about p{margin:0 auto 14px;max-width:52ch}
+footer{border-top:2px solid var(--line);text-align:center;padding:24px;color:var(--mute);font-size:.9rem}
+[hidden]{display:none!important}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="wrap">
+ <a class="logo" href="#beranda">InsaneArcade</a>
+ <nav><a href="#beranda" id="n-home">Beranda</a><a href="#tentang" id="n-about">Tentang</a></nav>
+</header>
+<main>
+<section id="home">
+ <div class="hero">
+  <h1><span>Insane</span><span>Arcade</span></h1>
+  <p>Ruang dingdong di browser kamu. Pilih mesinnya dan mulai main.</p>
+  <button id="acak">Main acak</button>
+  <div class="floor" aria-hidden="true"></div>
+ </div>
+ <div class="wrap">
+  <div class="tools"><input id="q" type="search" placeholder="Cari game…" aria-label="Cari game"><div id="filters"></div></div>
+  <div class="grid" id="grid"></div>
+  <p id="empty" hidden>Game tidak ditemukan. Coba kata lain atau pilih “Semua”.</p>
+ </div>
+</section>
+<section id="about" class="wrap" hidden>
+ <h1>Tentang</h1>
+ <p>InsaneArcade adalah tempat berkumpulnya game yang bisa dimainkan langsung di browser.</p>
+ <p><strong>Dibuat oleh TwoBradarDev.</strong></p>
+</section>
+</main>
+<footer>InsaneArcade, dibuat oleh TwoBradarDev</footer>
+<script>
+// DAFTAR GAME: tambah satu baris per game. Pilihan art: "balap", "balok", "catur", "masak"
+const games=[
+ {nama:"DreamFantasyland",genre:"Petualangan",art:"balok",url:"dreamfantasyland/index.html",info:"Petualangan fantasi 3D di dunia terbuka."},
+ {nama:"VARCHESS",genre:"Strategi",art:"catur",url:"varchess/index.html",info:"Game catur online."},
+ {nama:"Cooking Dadas",genre:"Masak",art:"masak",url:"cooking-dadas/index.html",info:"Masak tiga hidangan bersama Uncle Insan dan Om Al."}
+];
+const $=id=>document.getElementById(id);
+let aktif="Semua";
+function render(){
+ const q=$("q").value.trim().toLowerCase();
+ const hasil=games.filter(g=>(aktif==="Semua"||g.genre===aktif)&&(g.nama+" "+g.genre).toLowerCase().includes(q));
+ $("grid").innerHTML=hasil.map(g=>`<article><h2>${g.nama}</h2><div class="art ${g.art}"></div><div class="body"><span class="genre">${g.genre}</span><p>${g.info}</p><a class="play" href="${g.url}">Mainkan</a></div></article>`).join("");
+ $("empty").hidden=hasil.length>0;
+}
+["Semua",...new Set(games.map(g=>g.genre))].forEach(n=>{
+ const b=document.createElement("button");
+ b.textContent=n;b.setAttribute("aria-pressed",n===aktif);
+ b.onclick=()=>{aktif=n;[...$("filters").children].forEach(x=>x.setAttribute("aria-pressed",x===b));render()};
+ $("filters").appendChild(b);
+});
+$("q").oninput=render;
+$("acak").hidden=!games.length;
+$("acak").onclick=()=>location.href=games[Math.floor(Math.random()*games.length)].url;
+function route(){
+ const a=location.hash==="#tentang";
+ $("home").hidden=a;$("about").hidden=!a;
+ $(a?"n-about":"n-home").setAttribute("aria-current","page");
+ $(a?"n-home":"n-about").removeAttribute("aria-current");
+ scrollTo(0,0);
+}
+addEventListener("hashchange",route);
+render();route();
+</script>
+</body>
+</html>
