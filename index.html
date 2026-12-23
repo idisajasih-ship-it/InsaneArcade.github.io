@@ -17,6 +17,7 @@ header{display:flex;justify-content:space-between;align-items:center;flex-wrap:w
 .logo{font-size:.75rem;text-decoration:none;color:var(--gold)}
 nav a{font-size:.65rem;text-decoration:none;margin-left:18px;color:var(--mute)}
 nav a[aria-current]{color:var(--cyan)}
+#musik{margin-left:18px;font-size:.6rem;padding:8px 10px}
 .hero{position:relative;text-align:center;padding:56px 0 130px;overflow:hidden;background:radial-gradient(circle at 50% 100%,#ff3d9a66,transparent 60%)}
 .floor{position:absolute;left:-50%;right:-50%;bottom:0;height:130px;transform:perspective(220px) rotateX(58deg);transform-origin:bottom;background:linear-gradient(var(--cyan) 2px,transparent 2px) 0 0/100% 32px,linear-gradient(90deg,var(--cyan) 2px,transparent 2px) 50% 0/60px 100%;animation:jalan 1.2s linear infinite;mask:linear-gradient(transparent,#000)}
 @keyframes jalan{to{background-position:0 32px,50% 0}}
@@ -60,7 +61,7 @@ footer{border-top:2px solid var(--line);text-align:center;padding:24px;color:var
 <body>
 <header class="wrap">
  <a class="logo" href="#beranda">InsaneArcade</a>
- <nav><a href="#beranda" id="n-home">Beranda</a><a href="#tentang" id="n-about">Tentang</a></nav>
+ <nav><a href="#beranda" id="n-home">Beranda</a><a href="#tentang" id="n-about">Tentang</a><button id="musik" aria-pressed="false">♪ Musik: Mati</button></nav>
 </header>
 <main>
 <section id="home">
@@ -115,6 +116,61 @@ function route(){
  $(a?"n-home":"n-about").removeAttribute("aria-current");
  scrollTo(0,0);
 }
+// MUSIK ARCADE: dibuat langsung dengan Web Audio, tanpa file mp3
+let AC,master,noise,step=0,nextT=0,musik=true;
+try{musik=localStorage.getItem("ia-musik")!=="mati"}catch(e){}
+const MELODI=[76,0,81,84,83,81,76,0, 77,0,81,84,81,0,77,76, 79,0,76,79,84,0,83,79, 74,79,83,86,83,0,79,0];
+const BASS=[45,41,48,43];
+const hz=n=>440*2**((n-69)/12);
+function nada(n,t,d,tipe,v,akhir){
+ const o=AC.createOscillator(),a=AC.createGain();
+ o.type=tipe;o.frequency.setValueAtTime(hz(n),t);
+ if(akhir)o.frequency.exponentialRampToValueAtTime(akhir,t+d);
+ a.gain.setValueAtTime(v,t);a.gain.exponentialRampToValueAtTime(.001,t+d);
+ o.connect(a).connect(master);o.start(t);o.stop(t+d);
+}
+function desis(t,d,v){
+ const o=AC.createBufferSource(),a=AC.createGain();o.buffer=noise;
+ a.gain.setValueAtTime(v,t);a.gain.exponentialRampToValueAtTime(.001,t+d);
+ o.connect(a).connect(master);o.start(t);o.stop(t+d);
+}
+function jadwal(){
+ while(nextT<AC.currentTime+.2){
+  const i=step%32,s=i%8,m=MELODI[i];
+  if(m)nada(m,nextT,.18,"square",.12);
+  nada(BASS[i>>3]+(s%2?12:0),nextT,.16,"triangle",.35);
+  if(s%4===0)nada(45,nextT,.14,"sine",.6,40);
+  desis(nextT,s%4===2?.12:.03,s%4===2?.2:.07);
+  step++;nextT+=.21;
+ }
+}
+function tombolMusik(){
+ const n=!!AC&&musik;
+ $("musik").textContent="♪ Musik: "+(n?"Nyala":"Mati");
+ $("musik").setAttribute("aria-pressed",n);
+}
+function putar(){
+ if(!AC){
+  const C=window.AudioContext||window.webkitAudioContext;if(!C)return;
+  AC=new C;master=AC.createGain();master.gain.value=.3;master.connect(AC.destination);
+  noise=AC.createBuffer(1,AC.sampleRate*.2,AC.sampleRate);
+  const d=noise.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;
+  nextT=AC.currentTime+.1;setInterval(jadwal,50);
+ }
+ AC.resume();tombolMusik();
+}
+$("musik").onclick=()=>{
+ musik=!(AC&&musik);
+ try{localStorage.setItem("ia-musik",musik?"nyala":"mati")}catch(e){}
+ if(musik)putar();else{AC.suspend();tombolMusik()}
+};
+// browser baru mengizinkan suara setelah pengunjung menyentuh halaman
+["pointerup","touchend","keydown"].forEach(ev=>addEventListener(ev,e=>{
+ if(musik&&!AC&&e.target!==$("musik"))putar();
+}));
+document.addEventListener("visibilitychange",()=>{
+ if(AC&&musik)document.hidden?AC.suspend():AC.resume();
+});
 addEventListener("hashchange",route);
 render();route();
 </script>
