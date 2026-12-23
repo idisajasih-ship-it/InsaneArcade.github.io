@@ -228,4 +228,5 @@ for(const[r,c,dy]of[[7,'#fff',-5],[3.5,'#000',-4]]){g.fillStyle=c;for(const dx o
 g.lineWidth=4;g.beginPath();g.arc(p.x,y+5,10,.3,2.84);g.stroke()});
 parts=parts.filter(o=>{o.x+=o.u;o.y+=o.v;o.v+=.5;g.fillStyle=o.c;g.fillRect(o.x,o.y,11,11);return --o.life>0});
 texts=texts.filter(o=>{g.font='bold 56px system-ui';g.textAlign='center';g.lineWidth=12;g.lineJoin='round';g.strokeStyle='#fff';g.strokeText(o.t,o.x,o.y);g.fillStyle=o.c;g.fillText(o.t,o.x,o.y);o.y-=1.2;return --o.life>0});g.restore()})();
-</script></body></html>
+</script><script src="../arcade.js" data-game="ular-tangga-ludo"></script>
+</body></html>
