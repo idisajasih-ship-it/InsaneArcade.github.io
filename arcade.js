@@ -10,7 +10,7 @@ if(!id){id=Date.now().toString(36)+Math.random().toString(36).slice(2,12);tulis(
 let suara=+baca('ia-suara-'+game)||0,data=null;
 async function rpc(f,d){
   const r=await fetch(SB+f,{method:'POST',headers:{apikey:KEY,'Content-Type':'application/json'},body:JSON.stringify(d)});
-  if(!r.ok)throw 0;return r.json();
+  if(!r.ok)throw r.status+' '+(await r.text()).slice(0,200);return r.json();
 }
 async function sync(){
   if(document.hidden)return;
@@ -111,7 +111,7 @@ if(game==='beranda'){
     const atur=async ban=>{
       pesan('Memproses…');
       try{pesan(await rpc('ia_ban_atur',{p_admin:$('an').value,p_sandi:$('as').value,p_nama:$('ap').value,p_ban:ban}));cek()}
-      catch(e){pesan('Gagal. Pastikan ban.sql sudah dijalankan.')}
+      catch(e){pesan('Gagal: '+e)}
     };
     $('ban').onclick=()=>atur(true);$('unban').onclick=()=>atur(false);
     cek();setInterval(cek,15000);
