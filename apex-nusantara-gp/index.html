@@ -134,7 +134,29 @@ button.go:not(.dot):not([style*=background]),button.sel:not(.dot):not([style*=ba
 .panel,.card{background:linear-gradient(160deg,#ffffff33,#1b2a4a80 40%,#10131d99)!important;border:1px solid #ffffff66!important;border-radius:26px;box-shadow:inset 0 1px 2px #ffffff90,inset 0 -10px 24px #9fd8ff1f,0 10px 30px #0005;backdrop-filter:blur(14px) saturate(160%);-webkit-backdrop-filter:blur(14px) saturate(160%)}
 #fps,#turn,#dmg{background:linear-gradient(160deg,#ffffff40,#ffffff12 55%,#8fd0ff2e);box-shadow:inset 0 1px 2px #ffffffa0;border-radius:14px}
 #race button{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}.cine #turn{display:none}
-</style></head><body>
+</style><style>
+#gpool h4{margin:8px 0 4px;display:flex;justify-content:space-between;color:var(--r);font-size:12px}
+.gg{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:6px}
+.gc{border:2px solid var(--r);border-radius:10px;background:linear-gradient(#10131d 40%,color-mix(in srgb,var(--r) 35%,#10131d));overflow:hidden;text-align:center;font-size:10.5px;font-weight:700;position:relative;box-sizing:border-box}
+.gc img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;background:#0a0c12}
+.gc span{display:block;padding:3px 4px}
+.gc.own::after{content:'✓ Punya';position:absolute;top:3px;right:3px;background:#1f9d55;border-radius:6px;padding:0 4px;font-size:9px}
+#gopen{position:fixed;inset:0;z-index:15;background:radial-gradient(#1a2140f2,#04050bfa 70%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center}
+#gopen [hidden],#gopen[hidden]{display:none}
+#gtitle{font:italic 900 24px system-ui}
+#gbox{font-size:110px;animation:gshake .22s linear infinite}
+@keyframes gshake{25%{transform:rotate(-11deg) scale(1.05)}75%{transform:rotate(11deg) scale(1.12)}}
+#gwin{position:relative;width:min(640px,100%);overflow:hidden;padding:10px 0}
+#gmark{position:absolute;left:50%;top:0;bottom:0;width:4px;margin-left:-2px;background:#ffcc12;box-shadow:0 0 14px #ffcc12;z-index:2}
+#greel{display:flex;gap:8px;width:max-content}
+#greel .gc{width:140px;flex:none;font-size:12px}
+#gprize .gc{width:min(360px,86vw,70vh);font-size:18px;box-shadow:0 0 50px var(--r);animation:gpop .5s cubic-bezier(.2,1.6,.4,1)}
+@keyframes gpop{from{transform:scale(.3);opacity:0}}
+@media(prefers-reduced-motion:reduce){#gbox,#gprize .gc{animation:none}}
+.tb{display:inline-block;font:800 9px system-ui;font-style:normal;color:#0b0d14;background:var(--r);border-radius:5px;padding:1px 5px;vertical-align:middle;text-shadow:none}
+</style>
+<style>#gpool summary{display:flex;justify-content:space-between;padding:8px 2px;font-weight:800;font-size:12px;cursor:pointer}#gpool summary span:first-child::before{content:"▸ "}#gpool details[open] summary span:first-child::before{content:"▾ "}#tsel{font:800 13px system-ui;color:#fff;background:#141824;border:1px solid #ffffff55;border-radius:8px;padding:7px;width:100%;flex:none}</style>
+</head><body>
 <canvas id="gl"></canvas><div id="load"><b>APEX <i>NUSANTARA</i></b><div id="lbar"><i></i></div><small id="ltxt">Memuat... 0%</small></div><div id="splash" hidden><div id="photos"></div><b>APEX <i>NUSANTARA</i></b><span>KETUK UNTUK MULAI</span></div><div id="wipe"></div>
 <div class="sc" id="home"><div id="fade"></div>
 <div class="hero"><span class="tag">MUSIM 2026</span><h1 class="logo"><span>APEX</span><span>NUSANTARA</span></h1><p>16 mobil balap · 300 sirkuit · drift &amp; nitro</p></div>
@@ -145,7 +167,8 @@ button.go:not(.dot):not([style*=background]),button.sel:not(.dot):not([style*=ba
 <button class="go" id="mrace" data-go="cars">🏁 BALAPAN</button><button class="go" id="mrank" data-go="rank">👑 PERINGKAT</button><button class="go" id="mxmas" data-go="xmas" style="grid-column:1/3">🎄 Daily Quest Natal · s.d. 1 Jan</button><button data-go="up">🔧 Upgrade Mobil</button><button data-go="shop">🛒 Toko Mobil</button><button data-go="cars">🏎️ Garasi</button><button id="qual"></button><button id="snd"></button><button id="vib"></button><button id="fpsc"></button><button data-go="about">ℹ️ Tentang</button><button id="mus"></button><button id="auto"></button><button id="size"></button><button data-go="home" style="grid-column:1/3">🏠 Halaman Utama</button></div><div class="wallet"><span class="coin"></span></div></div>
 <div class="sc side" id="cars" hidden><h2>Garasi</h2><div class="wallet"><span class="coin"></span></div><div class="panel"><div id="chips"></div><div class="row"><button id="prev">◀</button><b id="cname" style="flex:1;text-align:center;align-self:center;font-size:17px"></b><button id="next">▶</button></div><div id="stats"></div><div class="row" id="colors"></div><div class="row"><button data-go="menu">Kembali</button><button class="go" id="pick"></button></div></div></div>
 <div class="sc side" id="shop" hidden><h2>Toko Mobil</h2><div class="wallet"><span class="coin"></span></div><div class="panel"><b id="timer"></b><div id="offers" style="display:flex;flex-direction:column;gap:6px"></div><div class="row"><button data-go="menu">Kembali</button><button class="go" id="buy"></button></div></div></div>
-<div class="sc side" id="gacha" hidden><h2>🎰 Gacha Natal</h2><div class="wallet"><b id="gw"></b></div><div class="panel" style="max-height:76vh;overflow:auto;font-size:12px;line-height:1.35;gap:6px;padding:14px"><div id="gres" style="text-align:center;font-size:14px"></div><button id="gx">Tukar 40 token → 1 tiket</button><button class="go" id="gp">Putar gacha (1 tiket)</button><div class="row"><button data-go="xmas">Kembali</button></div><small>Peluang: 20 token 40% · 60 token 14,999% · Basic 30% · Rare 12% · Epic 2,5% · Legendary 0,5% · Ultra Rare Limited 0,001%.<br>Mobil yang sudah punya diganti token.</small></div></div>
+<div class="sc side" id="gacha" hidden><h2>🎰 Gacha Natal</h2><div class="wallet"><b id="gw"></b></div><div class="panel" style="max-height:76vh;overflow:auto;font-size:12px;line-height:1.35;gap:6px;padding:14px"><div id="gres" style="text-align:center;font-size:14px"></div><button id="gx">Tukar 40 token → 1 tiket</button><button class="go" id="gp">Buka draft (1 tiket)</button><div id="gpool"></div><small>Mobil yang sudah punya diganti token.</small><div class="row"><button data-go="xmas">Kembali</button></div></div></div>
+<div id="gopen" hidden role="dialog" aria-label="Opening draft"><div id="gtitle"></div><div id="gbox">🎁</div><div id="gwin" hidden><i id="gmark"></i><div id="greel"></div></div><div id="gprize" hidden></div><button id="gskip">Lewati</button></div>
 <div class="sc side" id="up" hidden><h2>🔧 Upgrade</h2><div class="wallet"><b id="un"></b></div><div class="panel" style="max-height:76vh;overflow:auto;gap:6px;padding:14px"><div id="ulist" style="display:flex;flex-direction:column;gap:6px"></div><div class="row"><button id="uprev">◀</button><button data-go="menu">Kembali</button><button id="unext">▶</button></div></div></div>
 <div class="sc side" id="xmas" hidden><h2>🎄 Daily Quest Natal</h2><div class="wallet"><b id="xtok"></b></div><div class="panel"><small>Main 3 kali sehari di map Natal, reset jam 07.00. Finish untuk dapat Token Crishantara. Berakhir 1 Januari 2027.</small><div id="xlist" style="display:flex;flex-direction:column;gap:6px;max-height:32vh;overflow:auto"></div><button class="go" data-go="gacha">🎰 Gacha &amp; Toko Tiket</button><div class="row"><button data-go="menu">Kembali</button><button class="go" id="xbuy"></button></div></div></div>
 <div class="sc side" id="about" hidden><h2>Tentang</h2><div class="panel" style="max-height:80vh;overflow:auto;line-height:1.3;font-size:12px;gap:3px;padding:14px"><b>Apex Nusantara GP</b><span>Game balap 3D dengan 16 mobil dan ratusan sirkuit, plus event Natal sampai 1 Januari 2027.</span><b>Cara main</b><span>Belok, gas, rem, drift, dan nitro lewat tombol di layar. Panah atas menunjukkan arah belokan di depan.</span><b>Di lintasan</b><span>Panah biru = turbo. Koin = tambahan hadiah. Menempel di belakang lawan = lebih cepat.</span><b>Catatan FPS</b><span>Pilihan 120 hanya terasa di layar 120 Hz.</span><div class="row"><button data-go="menu">Kembali</button></div></div></div>
@@ -268,9 +291,10 @@ show.add(new T.HemisphereLight(0xbfd4ff,0x101014,.55));const spot=new T.Directio
 let showCar=null;
 let shown='';function showModel(i,col){if(shown===i+':'+col)return;shown=i+':'+col;if(showCar){show.remove(showCar);dispose(showCar)}showCar=makeCar(CARS[i],col,33);showCar.position.y=.1;show.add(showCar);if(typeof stage!=='undefined')reflect()}
 function refreshCar(){const d=CARS[car],mine=has(car);showModel(car,color??d.c);
-$('chips').innerHTML='';CARS.forEach((c,i)=>{const b=document.createElement('button');b.textContent=(has(i)?'':'🔒 ')+c.n;if(i===car)b.className='sel';b.onclick=()=>{car=i;color=null;refreshCar()};$('chips').appendChild(b)});
-$('pick').textContent=!mine?'🔒 Beli di Toko':mode==='rank'?'Pakai Mobil ▶':'Pilih Sirkuit ▶';$('pick').onclick=()=>{if(mine){persist();go(mode==='rank'?'rank':'tracks')}else go(car>=12?'xmas':'shop')};if(!mine&&car>=12)$('pick').textContent=xmasOn()?(car===15?'🎰 Hanya dari Gacha':'🎄 Beli di Event'):'🔒 Event berakhir';
-$('cname').textContent=d.n;const bar=(n,v,p)=>`${n}: ${v}<div class="bar"><i style="width:${p}%"></i></div>`;
+let ts=$('tsel');if(!ts){ts=document.createElement('select');ts.id='tsel';ts.setAttribute('aria-label','Pilih tier');$('chips').before(ts)}const k=rankIdx(car);ts.innerHTML=RANK.map((r,n)=>`<option value="${n}">${r[0]}</option>`).join('');ts.value=k;ts.onchange=()=>{car=TIER_CARS[+ts.value][0];color=null;refreshCar();persist()};
+$('chips').innerHTML='';TIER_CARS[k].forEach(i=>{const c=CARS[i];const b=document.createElement('button');b.textContent=(has(i)?'':'🔒 ')+c.n;if(i===car)b.className='sel';b.onclick=()=>{car=i;color=null;refreshCar()};$('chips').appendChild(b)});
+$('pick').textContent=!mine?'🔒 Beli di Toko':mode==='rank'?'Pakai Mobil ▶':'Pilih Sirkuit ▶';$('pick').onclick=()=>{if(mine){persist();go(mode==='rank'?'rank':'tracks')}else go(car>=12?'xmas':'shop')};if(!mine&&car>=12)$('pick').textContent=xmasOn()?(car>=15?'🎰 Hanya dari Gacha':'🎄 Beli di Event'):'🔒 Event berakhir';
+$('cname').innerHTML=d.n+' '+badge(car);const bar=(n,v,p)=>`${n}: ${v}<div class="bar"><i style="width:${p}%"></i></div>`;
 $('stats').innerHTML=bar('Kecepatan',d.v+' km/h',d.v/3.7)+bar('Akselerasi',d.a+'/10',d.a*10)+bar('Kendali',d.h+'/10',d.h*10);
 $('colors').innerHTML='';for(const c of[d.c,0xff6a00,0x7b2ee0,0x00b7c7,0xe8e8e8,0x111216]){const b=document.createElement('button');b.className='dot'+((color??d.c)===c?' on':'');b.style.background='#'+c.toString(16).padStart(6,'0');b.setAttribute('aria-label','Pilih warna');b.onclick=()=>{color=c;refreshCar()};b.disabled=!mine;$('colors').appendChild(b)}}
 function dispose(o){o.traverse(m=>{if(m.geometry)m.geometry.dispose();if(m.material){if(m.material.map)m.material.map.dispose();m.material.dispose()}})}
@@ -410,6 +434,20 @@ R.sun.position.set(c.x+30,60,c.z+20);R.sun.target.position.set(c.x,0,c.z)}
 ['Rajawali X',0xc9ced6,0x1446c8,4.6,2.08,.34,1.15,1.15,342,9,8],['Naga Emas',0xc89a1e,0x5a0a0a,4.85,2.14,.32,1.12,1.1,355,9,9],['Petir Zero',0x0d1b2a,0x39ffcf,5,2.16,.28,1.08,1.2,370,10,9]]
 .forEach(([n,c,s,l,w,nose,roof,wing,v,a,h])=>CARS.push({n,c,s,l,w,nose,roof,wing,v,a,h}));
 [['Rusa Kutub',0x0f6b35,0xd5101c,4.7,2.08,.36,1.2,1,328,9,8],['Sinterklas GT',0xc4101c,0xffffff,4.8,2.12,.34,1.16,1.1,346,9,9],['Salju Kristal',0xbfeaff,0xffd23a,4.95,2.14,.3,1.1,1.2,366,10,9],['Aurora Nusantara',0x7b2cff,0x35f0ff,5,2.16,.28,1.08,1.25,392,10,10]].forEach(([n,c,s,l,w,nose,roof,wing,v,a,h])=>CARS.push({n,c,s,l,w,nose,roof,wing,v,a,h}));
+// 6 mobil khusus gacha (indeks 16-21)
+[['Cakrawala Omega',0xffffff,0xffc400,390],['Lubang Hitam X',0x08060f,0x9d4bff,387],['Hampa Void',0x161229,0xff2d75,384],['Zenith Puncak',0xff5a1f,0x101010,381],['Purba Rimba',0x2f5d3a,0xd9a441,378],['Arwah Kabut',0xd8f6ff,0x35f0ff,374]].forEach(([n,c,s,v])=>CARS.push({n,c,s,l:5,w:2.15,nose:.29,roof:1.09,wing:1.2,v,a:10,h:v>382?10:9}));
+// tier: [nama, warna, peluang (1 = 0,001%), token jika dobel], urut dari paling puncak
+const RANK=[['Limited','#ff4fd8',1,500],['Omnipotent','#fff6b0',3,475],['Singularity','#b98cff',8,450],['Oblivion / Void','#8b5cf6',15,400],['Apex / Zenith','#ff6a2a',25,350],['Primordial','#d9a441',40,300],['Ethereal','#aef3ff',60,250],['Glitched / Error','#39ff88',100,200],['Godly','#ffe14d',150,180],['Chromatic','#ff8ad8',200,160],['Secret','#ff3b5c',300,140],['Cosmic','#6a7dff',400,120],['Immortal','#ff9a3c',550,100],['Divine','#ffd98a',800,80],['Ancient','#c08a5a',1200,70],['Exotic','#2ee6c8',1800,60],['Mythic','#ff5a5a',2500,50],['Legendary','#ffcc12',3500,40],['Epic','#b46cff',5000,30],['Rare','#3da5ff',7000,20],['Uncommon','#4ddb8a',10000,15],['Common','#cfd6e4',14000,10]];
+// mobil tiap tier: Limited, lalu 6 mobil baru, lalu mobil lama dari yang terkencang
+const score=i=>CARS[i].v+CARS[i].a*4+CARS[i].h*3;
+const RANK_CAR=[15,16,17,18,19,20,21,...[...Array(15).keys()].sort((a,b)=>score(b)-score(a))];
+// 4 mobil tambahan per tier (indeks 22-109, urut Limited → Common) supaya tiap tier berisi 5
+const JULUKAN=['Nusantara','Mahakuasa','Singularitas','Hampa','Puncak','Purba','Kahyangan','Glitch','Batara','Pelangi','Bayangan','Galaksi','Phoenix','Dewata','Majapahit','Jalak','Barong','Garuda','Harimau','Elang','Kancil','Becak'];
+RANK.forEach((r,k)=>{const lead=CARS[RANK_CAR[k]],hex=(h,sa,l)=>new T.Color().setHSL(h%1,sa,l).getHex();['Sprint','Turbo','Hyper','Raptor'].forEach((jenis,j)=>{const n=k*4+j,h=n*.618034;
+CARS.push({n:`${JULUKAN[k]} ${jenis}`,c:hex(h,.85,[.5,.33,.63,.22][j]),s:hex(h+.45,.9,j%2?.88:.55),l:4.45+(n*7%12)*.05,w:1.98+(n*5%9)*.02,nose:.28+(n*3%10)*.03,roof:1.08+(n*11%10)*.02,wing:[.75,.9,1,1.1,1.2,1.25][n%6],v:lead.v-j-1,a:lead.a,h:Math.max(6,lead.h-j%2)})})});
+const TIER_CARS=RANK.map((_,k)=>[RANK_CAR[k],22+k*4,23+k*4,24+k*4,25+k*4]),rankIdx=i=>i<22?RANK_CAR.indexOf(i):(i-22)>>2,ORDER=[...TIER_CARS].reverse().flat();
+const tierOf=i=>RANK[rankIdx(i)];
+const badge=i=>{const t=tierOf(i);return`<i class="tb" style="--r:${t[1]}">${t[0]}</i>`};
 const PRICE=[0,4000,5000,6500,0,3000,3500,7500,6000,9000,14000,20000];
 const save={coins:2000,own:[0,4]};
 try{Object.assign(save,JSON.parse(localStorage.getItem('apexSave')||'{}'))}catch(e){}
@@ -423,7 +461,7 @@ return pool.slice(0,4).map(i=>{const off=rnd()<.4?[10,20,30][rnd()*3|0]:0;return
 function coinsUI(){document.querySelectorAll('.coin').forEach(e=>e.textContent='🪙 '+num(save.coins))}
 function renderShop(){shopKey=Math.floor(Date.now()/PERIOD);const list=offers(shopKey);if(!list.some(o=>o.i===shopSel))shopSel=list[0].i;
 $('offers').innerHTML='';for(const o of list){const d=CARS[o.i],b=document.createElement('button');b.className='item'+(o.i===shopSel?' sel':'');
-b.innerHTML=`<span><b>${d.n}</b><small>${d.v} km/h · Aksel ${d.a} · Kendali ${d.h}</small></span><span style="text-align:right">${has(o.i)?'✅ Dimiliki':'🪙 '+num(o.price)}${o.off&&!has(o.i)?`<small style="color:#ff7a7a">DISKON ${o.off}%</small>`:''}</span>`;
+b.innerHTML=`<span><b>${d.n}</b> ${badge(o.i)}<small>${d.v} km/h · Aksel ${d.a} · Kendali ${d.h}</small></span><span style="text-align:right">${has(o.i)?'✅ Dimiliki':'🪙 '+num(o.price)}${o.off&&!has(o.i)?`<small style="color:#ff7a7a">DISKON ${o.off}%</small>`:''}</span>`;
 b.onclick=()=>{shopSel=o.i;renderShop()};$('offers').appendChild(b)}
 const o=list.find(o=>o.i===shopSel),btn=$('buy');btn.disabled=has(o.i)||save.coins<o.price;
 btn.textContent=has(o.i)?'Sudah dimiliki':save.coins<o.price?'Kurang 🪙 '+num(o.price-save.coins):'BELI · 🪙 '+num(o.price);
@@ -627,11 +665,36 @@ function fall(dt){for(const d of R.debris){if(d.t<=0)continue;d.t-=dt;const o=d.
 // ===== gacha Natal =====
 function renderGacha(msg){const t=save.tok||0,k=save.tik||0;$('gw').textContent=`🎄 ${t} token · 🎟️ ${k} tiket`;$('gres').innerHTML=msg||'Tukar token jadi tiket, lalu putar.';$('gx').disabled=t<40;$('gp').disabled=k<1;
 $('gx').onclick=()=>{if((save.tok||0)<40)return;save.tok-=40;save.tik=(save.tik||0)+1;keep();renderGacha('🎟️ Dapat 1 tiket')};
-$('gp').onclick=()=>{if(!(save.tik>0)||!xmasOn())return;save.tik--;
-const q=[...Array(12).keys()].sort((a,b)=>(PRICE[a]||0)-(PRICE[b]||0));let r=Math.random()*100000|0,hit,out;
-for(const x of[[1,'🌌 ULTRA RARE LIMITED',[15],500],[500,'🟨 LEGENDARY',[12,13,14],150],[2500,'🟪 EPIC',q.slice(9),60],[12000,'🟦 RARE',q.slice(5,9),20],[30000,'⬜ BASIC',q.slice(1,5),10],[14999,60],[40000,20]]){if(r<x[0]){hit=x;break}r-=x[0]}
-if(hit.length===2){save.tok=(save.tok||0)+hit[1];out=`🎄 +${hit[1]} token Crishantara`}else{const i=hit[2][Math.random()*hit[2].length|0],dup=has(i);if(dup)save.tok=(save.tok||0)+hit[3];else save.own.push(i);out=`<b>${hit[1]}</b><br>${CARS[i].n}<br>${dup?`Sudah punya, diganti +${hit[3]} token`:'Mobil baru! Cek di Garasi'}`;showModel(i,CARS[i].c)}
-keep();audio();sfx('win');renderGacha(out)}}
+$('gp').onclick=()=>{if(!(save.tik>0)||!xmasOn()||!$('gopen').hidden)return;save.tik--;
+const pool=gachaPool(),odds=realOdds(pool);let r=Math.random()*100000,k=0;while(k<pool.length-1&&r>=odds[k]){r-=odds[k];k++}const hit=pool[k];
+let prize,note;if(hit.tok){save.tok=(save.tok||0)+hit.tok;prize={x:hit};note=`+${hit.tok} token Crishantara`}else{const i=hit.cars[Math.random()*hit.cars.length|0],dup=has(i);if(dup)save.tok=(save.tok||0)+hit.dup;else save.own.push(i);prize={x:hit,i};note=dup?`Sudah punya, diganti +${hit.dup} token`:'Mobil baru! Cek di Garasi';showModel(i,CARS[i].c)}
+keep();audio();openDraft(pool,prize,note)};
+renderPool()}
+// ===== draft pool & opening =====
+// peluang asli (beda dari persen yang ditampilkan): 10x lipat, mentok di 2,5% per tier; sisanya token
+function realOdds(pool){const NAIK={Legendary:5700,Epic:8180,Rare:11400,Uncommon:16300,Common:22800},car=pool.map(x=>x.cars?NAIK[x.n]||Math.max(x.w,Math.min(x.w*10,2500)):0),sisa=100000-car.reduce((a,b)=>a+b,0),tok=pool.reduce((a,x)=>a+(x.tok?x.w:0),0);return pool.map((x,i)=>x.cars?car[i]:x.w*sisa/tok)}
+function gachaPool(){return[...RANK.map(([n,col,w,dup],k)=>({n,col,w,dup,cars:TIER_CARS[k]})),
+{n:'Token sedang',col:'#4ddb8a',w:12348,tok:60},
+{n:'Token kecil',col:'#8a94a8',w:40000,tok:20}]}
+const gPics={};
+function gPic(i){if(!gPics[i])try{gPics[i]=takePhoto(i,.8)}catch(e){}return gPics[i]||''}
+const gTok=n=>'data:image/svg+xml,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 100"><circle cx="80" cy="50" r="40" fill="#ffc83a" stroke="#fff0a8" stroke-width="5"/><path d="M80 20L98 45H89L104 66H56L71 45H62Z" fill="#14803c"/><rect x="75" y="66" width="10" height="10" fill="#7a4a1e"/><text x="156" y="96" font-family="sans-serif" font-size="24" font-weight="900" fill="#fff" text-anchor="end">${n}</text></svg>`);
+const gCard=(x,i,src)=>`<div class="gc${i!==undefined&&has(i)?' own':''}" style="--r:${x.col}"><img alt="" ${src?`src="${src}"`:''} ${i!==undefined?`data-car="${i}"`:''}><span>${i===undefined?x.tok+' token':CARS[i].n+'<br>'+badge(i)}</span></div>`;
+let gTimer;
+const gOpen=new Set(['Limited']);
+function renderPool(){const pool=gachaPool();$('gpool').innerHTML=pool.map((x,k)=>`<details data-k="${k}"${gOpen.has(x.n)?' open':''}><summary style="color:${x.col}"><span>${x.n}${x.cars?` (${x.cars.filter(has).length}/5)`:''}</span><span>${(x.w/1000).toLocaleString('id-ID',{maximumFractionDigits:3})}%</span></summary><div class="gg">${x.tok?gCard(x,undefined,gTok(x.tok)):x.cars.map(i=>gCard(x,i,gPics[i])).join('')}</div></details>`).join('');
+$('gpool').querySelectorAll('details').forEach(d=>d.ontoggle=()=>{const n=pool[d.dataset.k].n;d.open?gOpen.add(n):gOpen.delete(n);fillPics()});fillPics()}
+function fillPics(){clearTimeout(gTimer);const fill=()=>{if(screen!=='gacha')return;const im=$('gpool').querySelector('details[open] img[data-car]:not([src])');if(!im)return;const u=gPic(+im.dataset.car);if(!u)return;im.src=u;gTimer=setTimeout(fill,30)};gTimer=setTimeout(fill,100)}
+function openDraft(pool,prize,note){const O=$('gopen'),W=$('gwin'),R0=$('greel'),P=$('gprize'),skip=$('gskip'),WIN=34,timers=[];let raf,done=false;
+const sum=pool.reduce((t,x)=>t+Math.sqrt(x.w),0),roll=()=>{let r=Math.random()*sum;for(const x of pool){r-=Math.sqrt(x.w);if(r<0)return x}return pool[pool.length-1]};
+const card=(x,i)=>x.tok?gCard(x,undefined,gTok(x.tok)):gCard(x,i,gPic(i));
+O.hidden=false;$('gbox').hidden=false;W.hidden=true;P.hidden=true;skip.textContent='Lewati';$('gtitle').textContent='Membuka draft...';$('gtitle').style.color='#fff';
+const reveal=()=>{if(done)return;done=true;timers.forEach(clearTimeout);cancelAnimationFrame(raf);$('gbox').hidden=true;W.hidden=true;P.hidden=false;P.innerHTML=card(prize.x,prize.i);P.firstChild.classList.remove('own');$('gtitle').textContent=prize.x.n;$('gtitle').style.color=prize.x.col;skip.textContent='Ambil';sfx('win');flash(prize.x.col,.7);renderGacha(`<b>${prize.x.n}</b><br>${note}`);const s=document.createElement('p');s.textContent=note;P.appendChild(s)};
+skip.onclick=()=>{if(done)O.hidden=true;else reveal()};
+timers.push(setTimeout(()=>{const cards=[];for(let k=0;k<WIN+5;k++){if(k===WIN){cards.push(card(prize.x,prize.i));continue}const x=roll();cards.push(card(x,x.cars&&x.cars[Math.random()*x.cars.length|0]))}
+R0.innerHTML=cards.join('');R0.style.transform='none';$('gbox').hidden=true;W.hidden=false;$('gtitle').textContent='Draft berputar...';
+const step=148,end=WIN*step+70-W.clientWidth/2+(Math.random()*90-45),t0=performance.now(),dur=4800;let last=-1;
+const spin=now=>{const t=Math.max(0,Math.min(1,(now-t0)/dur)),x=end*(1-Math.pow(1-t,4));R0.style.transform=`translateX(${-x}px)`;const n=Math.floor((x+W.clientWidth/2)/step);if(n!==last){last=n;sfx('beep')}if(t<1)raf=requestAnimationFrame(spin);else timers.push(setTimeout(reveal,600))};raf=requestAnimationFrame(spin)},1100))}
 // ===== upgrade mobil (maks level 5) =====
 var upc=0;
 function renderUp(){if(!has(upc))upc=0;const d=CARS[upc],u=((save.up||{})[upc]||[0,0,0]).slice(),L=$('ulist');L.innerHTML='';$('un').textContent=d.n+' · 🪙 '+num(save.coins);
@@ -656,7 +719,7 @@ snow.onBeforeRender=(re,sc,c)=>{const now=performance.now(),d=Math.min(.05,(now-
 function renderXmas(){mode='xmas';const L=$('xlist'),t=save.tok||0;L.innerHTML='';$('xtok').textContent='🎄 '+t+' token · Quest '+(3-xleft())+'/3';
 const add=(h,f,sel)=>{const b=document.createElement('button');b.className='item'+(sel?' sel':'');b.innerHTML=h;b.onclick=f;L.appendChild(b)};
 XT.forEach((x,k)=>add(`<span><b>🏁 ${x.n}</b><small>${xleft()>0?`Mode Natal · ${LAPS} lap`:`Quest hari ini selesai · reset 07.00 (${xwait()} lagi)`}</small></span><span>${xleft()>0?'▶':'🔒'}</span>`,()=>{trackI=X0+k;startRace()}));
-XC.forEach((p,k)=>{const i=12+k,d=CARS[i];add(`<span><b>${d.n}</b><small>${d.v} km/h · Aksel ${d.a} · Kendali ${d.h}</small></span><span>${has(i)?'✅ Dimiliki':'🎄 '+p}</span>`,()=>{xsel=i;renderXmas()},xsel===i)});
+XC.forEach((p,k)=>{const i=12+k,d=CARS[i];add(`<span><b>${d.n}</b> ${badge(i)}<small>${d.v} km/h · Aksel ${d.a} · Kendali ${d.h}</small></span><span>${has(i)?'✅ Dimiliki':'🎄 '+p}</span>`,()=>{xsel=i;renderXmas()},xsel===i)});
 const i=xsel,p=XC[i-12],b=$('xbuy');b.disabled=has(i)?car===i:t<p;b.textContent=has(i)?(car===i?'Sedang dipakai':'Pakai'):t<p?'Kurang 🎄 '+(p-t):'BELI · 🎄 '+p;
 b.onclick=()=>{if(!has(i)){if(t<p)return;save.tok=t-p;save.own.push(i);keep();audio();sfx('win')}car=i;color=null;persist();renderXmas()};showModel(i,CARS[i].c)}
 function go(n){if((n==='xmas'||n==='gacha')&&!xmasOn())n='menu';screen=n;coinsUI();if(n==='xmas')renderXmas();if(n==='up'){upc=car;renderUp()}if(n==='gacha'){mode='xmas';renderGacha()}if(n==='cars'){if(!has(car))car=0;refreshCar()}if(n==='shop')renderShop();if(n==='tracks')renderTracks();if(n==='menu'){mode='race';if(TRACKS[trackI].xmas)trackI=0;$('mxmas').style.display=xmasOn()?'':'none'}if(n==='rank'){mode='rank';renderRank()}if(n==='home'||n==='menu'){const i=has(car)?car:0;showModel(i,color??CARS[i].c)}for(const id of['home','menu','cars','shop','tracks','rank','xmas','gacha','up','about','race'])$(id).hidden=id!==n;if(n!=='race'){$('end').hidden=true;quiet();stopMusic();document.body.classList.remove('cine');startAnthem()}else stopAnthem()}
@@ -672,7 +735,7 @@ $('gl').addEventListener('pointerdown',()=>{if(screen==='race'&&R.t<-3.6){R.t=-3
 $('title').onpointerdown=()=>{};
 const labels=()=>{$('mus').textContent='Musik: '+(music?'Nyala':'Mati');$('qual').textContent='Grafis: '+['Super Low','Low','Sedang','Ultra','Max','Sesuai Laptop','UHD','Hemat'][save.gfx??2];$('snd').textContent='Efek suara: '+(sound?'Nyala':'Mati');$('vib').textContent='📳 Getaran: '+['Low','Medium','High'][save.vib??1];$('fpsc').textContent='🎯 FPS: '+(save.fps||60)};
 $('qual').onclick=()=>{const o=[0,7,1,2,3,6,4,5];save.gfx=o[(o.indexOf(save.gfx??2)+1)%o.length];keep();labels();resize()};$('snd').onclick=()=>{sound=!sound;quiet();labels();persist()};$('vib').onclick=()=>{save.vib=((save.vib??1)+1)%3;keep();labels();try{navigator.vibrate&&navigator.vibrate(60*VF()|0)}catch(e){}};$('fpsc').onclick=()=>{save.fps={30:60,60:120,120:30}[save.fps||60];keep();labels()};
-$('prev').onclick=()=>{car=(car+CARS.length-1)%CARS.length;color=null;refreshCar();persist()};$('next').onclick=()=>{car=(car+1)%CARS.length;color=null;refreshCar();persist()};
+$('prev').onclick=()=>{car=ORDER[(ORDER.indexOf(car)+CARS.length-1)%CARS.length];color=null;refreshCar();persist()};$('next').onclick=()=>{car=ORDER[(ORDER.indexOf(car)+1)%CARS.length];color=null;refreshCar();persist()};
 $('pz').onclick=()=>{if(R.over)return;R.paused=true;quiet();stopMusic();panel('JEDA','Balapan dihentikan sebentar.',true)};
 $('resume').onclick=()=>{R.paused=false;startMusic();$('end').hidden=true};$('again').onclick=startRace;$('quit').onclick=()=>go('menu');
 const PADS={bl:'l',br:'r',bg:'g',bb:'b',bn:'n',bd:'d'},touches=new Map();
