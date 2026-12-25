@@ -36,6 +36,6 @@ grant execute on function ia_ban_daftar(), ia_ban_atur(text, text, text, boolean
 -- DUA ADMIN: ganti kedua sandi sebelum dijalankan
 delete from ia_admin where nama in ('admin1', 'admin2');
 insert into ia_admin (nama, sandi) values
-  ('admin', extensions.crypt('GANTI-SANDI-ADMIN', extensions.gen_salt('bf'))),
-  ('ihsan', extensions.crypt('GANTI-SANDI-IHSAN', extensions.gen_salt('bf')))
+  ('admin', extensions.crypt('KUCINGCEO13', extensions.gen_salt('bf'))),
+  ('ihsan', extensions.crypt('KUCINGPINTAR10', extensions.gen_salt('bf')))
 on conflict (nama) do update set sandi = excluded.sandi;
