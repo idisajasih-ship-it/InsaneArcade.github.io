@@ -30,7 +30,7 @@ end $$;
 create or replace function ia_vote(p_id text, p_game text, p_v int) returns json
 language plpgsql security definer set search_path = public as $$
 begin
-  if length(p_id) between 8 and 40 and p_game in ('dreamfantasyland','varchess','cooking-dadas','ular-tangga-ludo') then
+  if length(p_id) between 8 and 40 and p_game in ('dreamfantasyland','varchess','cooking-dadas','ular-tangga-ludo','apex-nusantara-gp') then
     if p_v = 0 then
       delete from ia_suara where id = p_id and game = p_game;
     elsif p_v in (-1, 1) then
